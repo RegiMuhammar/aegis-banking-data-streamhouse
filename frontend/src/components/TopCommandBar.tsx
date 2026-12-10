@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, SystemHealth } from "@/lib/api";
 
@@ -91,13 +92,25 @@ export function TopCommandBar({
         <div className="flex flex-wrap items-center justify-between gap-3 py-3">
           {/* Brand Identity */}
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ink text-xs font-semibold tracking-tight text-white">
+            <Link
+              href="/"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-ink text-xs font-semibold tracking-tight text-white hover:bg-slate-800"
+              aria-label="Back to Aegis Streamhouse Overview"
+            >
               AS
-            </div>
+            </Link>
             <div>
-              <h1 className="text-base font-semibold leading-tight text-ink">
-                Aegis Streamhouse
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-base font-semibold leading-tight text-ink">
+                  Aegis Streamhouse
+                </h1>
+                <Link
+                  href="/"
+                  className="rounded border border-border bg-canvas px-2 py-0.5 text-[11px] font-medium text-muted hover:bg-subtle hover:text-ink"
+                >
+                  Overview
+                </Link>
+              </div>
               <p className="text-xs text-muted">
                 Banking Fraud Risk Desk (Hot ClickHouse + Cold Apache Iceberg)
               </p>
