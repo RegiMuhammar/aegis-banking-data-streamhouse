@@ -1,0 +1,11 @@
+{
+  "standard": "ISO/IEC 7812 BIN/IIN Prefixes (Synthetic Masked Cards)",
+  "bins": [
+    { "bin": "453201", "network": "VISA", "card_type": "CREDIT", "tier": "PLATINUM", "issuer": "Aegis Bank ID" },
+    { "bin": "411188", "network": "VISA", "card_type": "DEBIT", "tier": "CLASSIC", "issuer": "Aegis Bank ID" },
+    { "bin": "542519", "network": "MASTERCARD", "card_type": "CREDIT", "tier": "WORLD", "issuer": "Aegis Bank ID" },
+    { "bin": "520082", "network": "MASTERCARD", "card_type": "DEBIT", "tier": "GOLD", "issuer": "Aegis Bank ID" },
+    { "bin": "622126", "network": "GPN", "card_type": "DEBIT", "tier": "STANDARD", "issuer": "Aegis Bank ID" },
+    { "bin": "356600", "network": "JCB", "card_type": "CREDIT", "tier": "ULTIMATE", "issuer": "Aegis Bank ID" }
+  ]
+}

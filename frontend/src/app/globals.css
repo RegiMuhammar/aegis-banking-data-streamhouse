@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 60% Primary Neutral Canvas & Card Surfaces */
+  --canvas: #f8f9fb;
+  --surface: #ffffff;
+
+  /* 30% Structural Neutral Surfaces, Hairlines & Ink Typography */
+  --subtle: #f1f3f6;
+  --border: #e2e6ec;
+  --ink: #0f172a;
+  --muted: #526071;
+
+  /* 10% Restrained Primary Action Accent (Stripe Risk Desk Cobalt-Slate) */
+  --accent: #1d4ed8;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* Accessible keyboard focus indicator across all controls */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,5894 @@
+{
+  "standard": "ISO 18245",
+  "source": "https://raw.githubusercontent.com/greggles/mcc-codes/main/mcc_codes.json",
+  "total_codes": 981,
+  "high_risk_count": 9,
+  "codes": [
+    {
+      "mcc": "0742",
+      "description": "Veterinary Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "0763",
+      "description": "Agricultural Co-operatives",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "0780",
+      "description": "Horticultural Services, Landscaping Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1520",
+      "description": "General Contractors-Residential and Commercial",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1711",
+      "description": "Air Conditioning Contractors – Sales and Installation, Heating Contractors – Sales, Service, Installation",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1731",
+      "description": "Electrical Contractors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1740",
+      "description": "Insulation – Contractors, Masonry, Stonework Contractors, Plastering Contractors, Stonework and Masonry Contractors, Tile Settings Contractors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1750",
+      "description": "Carpentry Contractors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1761",
+      "description": "Roofing – Contractors, Sheet Metal Work – Contractors, Siding – Contractors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1771",
+      "description": "Contractors – Concrete Work",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "1799",
+      "description": "Contractors – Special Trade, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "2741",
+      "description": "Miscellaneous Publishing and Printing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "2791",
+      "description": "Typesetting, Plate Making, & Related Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "2842",
+      "description": "Specialty Cleaning, Polishing, and Sanitation Preparations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3000",
+      "description": "UNITED AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3001",
+      "description": "AMERICAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3002",
+      "description": "PAN AMERICAN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3003",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3004",
+      "description": "TRANS WORLD AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3005",
+      "description": "BRITISH AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3006",
+      "description": "JAPAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3007",
+      "description": "AIR FRANCE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3008",
+      "description": "LUFTHANSA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3009",
+      "description": "AIR CANADA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3010",
+      "description": "KLM (ROYAL DUTCH AIRLINES)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3011",
+      "description": "AEORFLOT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3012",
+      "description": "QANTAS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3013",
+      "description": "ALITALIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3014",
+      "description": "SAUDIA ARABIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3015",
+      "description": "SWISSAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3016",
+      "description": "SAS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3017",
+      "description": "SOUTH AFRICAN AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3018",
+      "description": "VARIG (BRAZIL)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3019",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3020",
+      "description": "AIR-INDIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3021",
+      "description": "AIR ALGERIE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3022",
+      "description": "PHILIPPINE AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3023",
+      "description": "MEXICANA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3024",
+      "description": "PAKISTAN INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3025",
+      "description": "AIR NEW ZEALAND",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3026",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3027",
+      "description": "UTA/INTERAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3028",
+      "description": "AIR MALTA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3029",
+      "description": "SABENA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3030",
+      "description": "AEROLINEAS ARGENTINAS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3031",
+      "description": "OLYMPIC AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3032",
+      "description": "EL AL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3033",
+      "description": "ANSETT AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3034",
+      "description": "AUSTRAINLIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3035",
+      "description": "TAP (PORTUGAL)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3036",
+      "description": "VASP (BRAZIL)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3037",
+      "description": "EGYPTAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3038",
+      "description": "KUWAIT AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3039",
+      "description": "AVIANCA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3040",
+      "description": "GULF AIR (BAHRAIN)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3041",
+      "description": "BALKAN-BULGARIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3042",
+      "description": "FINNAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3043",
+      "description": "AER LINGUS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3044",
+      "description": "AIR LANKA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3045",
+      "description": "NIGERIA AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3046",
+      "description": "CRUZEIRO DO SUL (BRAZIJ)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3047",
+      "description": "THY (TURKEY)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3048",
+      "description": "ROYAL AIR MAROC",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3049",
+      "description": "TUNIS AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3050",
+      "description": "ICELANDAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3051",
+      "description": "AUSTRIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3052",
+      "description": "LANCHILE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3053",
+      "description": "AVIACO (SPAIN)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3054",
+      "description": "LADECO (CHILE)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3055",
+      "description": "LAB (BOLIVIA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3056",
+      "description": "QUEBECAIRE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3057",
+      "description": "EASTWEST AIRLINES (AUSTRALIA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3058",
+      "description": "DELTA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3059",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3060",
+      "description": "NORTHWEST",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3061",
+      "description": "CONTINENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3062",
+      "description": "WESTERN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3063",
+      "description": "US AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3064",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3065",
+      "description": "AIRINTER",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3066",
+      "description": "SOUTHWEST",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3067",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3068",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3069",
+      "description": "SUN COUNTRY AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3070",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3071",
+      "description": "AIR BRITISH COLUBIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3072",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3073",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3074",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3075",
+      "description": "SINGAPORE AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3076",
+      "description": "AEROMEXICO",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3077",
+      "description": "THAI AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3078",
+      "description": "CHINA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3079",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3080",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3081",
+      "description": "NORDAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3082",
+      "description": "KOREAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3083",
+      "description": "AIR AFRIGUE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3084",
+      "description": "EVA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3085",
+      "description": "MIDWEST EXPRESS AIRLINES, INC.",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3086",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3087",
+      "description": "METRO AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3088",
+      "description": "CROATIA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3089",
+      "description": "TRANSAERO",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3090",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3091",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3092",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3093",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3094",
+      "description": "ZAMBIA AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3095",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3096",
+      "description": "AIR ZIMBABWE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3097",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3098",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3099",
+      "description": "CATHAY PACIFIC",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3100",
+      "description": "MALAYSIAN AIRLINE SYSTEM",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3101",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3102",
+      "description": "IBERIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3103",
+      "description": "GARUDA (INDONESIA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3104",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3105",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3106",
+      "description": "BRAATHENS S.A.F.E. (NORWAY)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3107",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3108",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3109",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3110",
+      "description": "WINGS AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3111",
+      "description": "BRITISH MIDLAND",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3112",
+      "description": "WINDWARD ISLAND",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3113",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3114",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3115",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3116",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3117",
+      "description": "VIASA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3118",
+      "description": "VALLEY AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3119",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3120",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3121",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3122",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3123",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3124",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3125",
+      "description": "TAN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3126",
+      "description": "TALAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3127",
+      "description": "TACA INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3128",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3129",
+      "description": "SURINAM AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3130",
+      "description": "SUN WORLD INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3131",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3132",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3133",
+      "description": "SUNBELT AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3134",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3135",
+      "description": "SUDAN AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3136",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3137",
+      "description": "SINGLETON",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3138",
+      "description": "SIMMONS AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3139",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3140",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3141",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3142",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3143",
+      "description": "SCENIC AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3144",
+      "description": "VIRGIN ATLANTIC",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3145",
+      "description": "SAN JUAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3146",
+      "description": "LUXAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3147",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3148",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3149",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3150",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3151",
+      "description": "AIR ZAIRE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3152",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3153",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3154",
+      "description": "PRINCEVILLE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3155",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3156",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3157",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3158",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3159",
+      "description": "PBA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3160",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3161",
+      "description": "ALL NIPPON AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3162",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3163",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3164",
+      "description": "NORONTAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3165",
+      "description": "NEW YORK HELICOPTER",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3166",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3167",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3168",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3169",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3170",
+      "description": "NOUNT COOK",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3171",
+      "description": "CANADIAN AIRLINES INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3172",
+      "description": "NATIONAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3173",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3174",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3175",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3176",
+      "description": "METROFLIGHT AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3177",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3178",
+      "description": "MESA AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3179",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3180",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3181",
+      "description": "MALEV",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3182",
+      "description": "LOT (POLAND)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3183",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3184",
+      "description": "LIAT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3185",
+      "description": "LAV (VENEZUELA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3186",
+      "description": "LAP (PARAGUAY)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3187",
+      "description": "LACSA (COSTA RICA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3188",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3189",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3190",
+      "description": "JUGOSLAV AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3191",
+      "description": "ISLAND AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3192",
+      "description": "IRAN AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3193",
+      "description": "INDIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3194",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3195",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3196",
+      "description": "HAWAIIAN AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3197",
+      "description": "HAVASU AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3198",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3199",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3200",
+      "description": "FUYANA AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3201",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3202",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3203",
+      "description": "GOLDEN PACIFIC AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3204",
+      "description": "FREEDOM AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3205",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3206",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3207",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3208",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3209",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3210",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3211",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3212",
+      "description": "DOMINICANA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3213",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3214",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3215",
+      "description": "DAN AIR SERVICES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3216",
+      "description": "CUMBERLAND AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3217",
+      "description": "CSA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3218",
+      "description": "CROWN AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3219",
+      "description": "COPA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3220",
+      "description": "COMPANIA FAUCETT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3221",
+      "description": "TRANSPORTES AEROS MILITARES ECCUATORANOS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3222",
+      "description": "COMMAND AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3223",
+      "description": "COMAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3224",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3225",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3226",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3227",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3228",
+      "description": "CAYMAN AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3229",
+      "description": "SAETA SOCIAEDAD ECUATORIANOS DE TRANSPORTES AEREOS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3230",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3231",
+      "description": "SASHA SERVICIO AERO DE HONDURAS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3232",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3233",
+      "description": "CAPITOL AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3234",
+      "description": "BWIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3235",
+      "description": "BROKWAY AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3236",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3237",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3238",
+      "description": "BEMIDJI AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3239",
+      "description": "BAR HARBOR AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3240",
+      "description": "BAHAMASAIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3241",
+      "description": "AVIATECA (GUATEMALA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3242",
+      "description": "AVENSA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3243",
+      "description": "AUSTRIAN AIR SERVICE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3244",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3245",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3246",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3247",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3248",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3249",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3250",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3251",
+      "description": "ALOHA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3252",
+      "description": "ALM",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3253",
+      "description": "AMERICA WEST",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3254",
+      "description": "TRUMP AIRLINE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3255",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3256",
+      "description": "ALASKA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3257",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3258",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3259",
+      "description": "AMERICAN TRANS AIR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3260",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3261",
+      "description": "AIR CHINA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3262",
+      "description": "RENO AIR, INC.",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3263",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3264",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3265",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3266",
+      "description": "AIR SEYCHELLES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3267",
+      "description": "AIR PANAMA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3268",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3269",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3270",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3271",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3272",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3273",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3274",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3275",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3276",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3277",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3278",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3279",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3280",
+      "description": "AIR JAMAICA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3281",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3282",
+      "description": "AIR DJIBOUTI",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3283",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3284",
+      "description": "AERO VIRGIN ISLANDS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3285",
+      "description": "AERO PERU",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3286",
+      "description": "AEROLINEAS NICARAGUENSIS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3287",
+      "description": "AERO COACH AVAIATION",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3288",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3289",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3290",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3291",
+      "description": "ARIANA AFGHAN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3292",
+      "description": "CYPRUS AIRWAYS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3293",
+      "description": "ECUATORIANA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3294",
+      "description": "ETHIOPIAN AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3295",
+      "description": "KENYA AIRLINES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3296",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3297",
+      "description": "Airlines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3298",
+      "description": "AIR MAURITIUS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3299",
+      "description": "WIDERO’S FLYVESELSKAP",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3351",
+      "description": "AFFILIATED AUTO RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3352",
+      "description": "AMERICAN INTL RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3353",
+      "description": "BROOKS RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3354",
+      "description": "ACTION AUTO RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3355",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3356",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3357",
+      "description": "HERTZ RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3358",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3359",
+      "description": "PAYLESS CAR RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3360",
+      "description": "SNAPPY CAR RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3361",
+      "description": "AIRWAYS RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3362",
+      "description": "ALTRA AUTO RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3363",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3364",
+      "description": "AGENCY RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3365",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3366",
+      "description": "BUDGET RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3367",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3368",
+      "description": "HOLIDAY RENT-A-WRECK",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3369",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3370",
+      "description": "RENT-A-WRECK",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3371",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3372",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3373",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3374",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3375",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3376",
+      "description": "AJAX RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3377",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3378",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3379",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3380",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3381",
+      "description": "EUROP CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3382",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3383",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3384",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3385",
+      "description": "TROPICAL RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3386",
+      "description": "SHOWCASE RENTAL CARS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3387",
+      "description": "ALAMO RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3388",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3389",
+      "description": "AVIS RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3390",
+      "description": "DOLLAR RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3391",
+      "description": "EUROPE BY CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3392",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3393",
+      "description": "NATIONAL CAR RENTAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3394",
+      "description": "KEMWELL GROUP RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3395",
+      "description": "THRIFTY RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3396",
+      "description": "TILDEN TENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3397",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3398",
+      "description": "ECONO-CAR RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3399",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3400",
+      "description": "AUTO HOST COST CAR RENTALS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3401",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3402",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3403",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3404",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3405",
+      "description": "ENTERPRISE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3406",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3407",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3408",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3409",
+      "description": "GENERAL RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3410",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3411",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3412",
+      "description": "A-1 RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3413",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3414",
+      "description": "GODFREY NATL RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3415",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3416",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3417",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3418",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3419",
+      "description": "ALPHA RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3420",
+      "description": "ANSA INTL RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3421",
+      "description": "ALLSTAE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3422",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3423",
+      "description": "AVCAR RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3424",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3425",
+      "description": "AUTOMATE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3426",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3427",
+      "description": "AVON RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3428",
+      "description": "CAREY RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3429",
+      "description": "INSURANCE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3430",
+      "description": "MAJOR RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3431",
+      "description": "REPLACEMENT RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3432",
+      "description": "RESERVE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3433",
+      "description": "UGLY DUCKLING RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3434",
+      "description": "USA RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3435",
+      "description": "VALUE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3436",
+      "description": "AUTOHANSA RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3437",
+      "description": "CITE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3438",
+      "description": "INTERENT RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3439",
+      "description": "MILLEVILLE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3440",
+      "description": "VIA ROUTE RENT-A-CAR",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3441",
+      "description": "Car Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3501",
+      "description": "HOLIDAY INNS, HOLIDAY INN EXPRESS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3502",
+      "description": "BEST WESTERN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3503",
+      "description": "SHERATON HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3504",
+      "description": "HILTON HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3505",
+      "description": "FORTE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3506",
+      "description": "GOLDEN TULIP HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3507",
+      "description": "FRIENDSHIP INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3508",
+      "description": "QUALITY INNS, QUALITY SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3509",
+      "description": "MARRIOTT HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3510",
+      "description": "DAYS INN, DAYSTOP",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3511",
+      "description": "ARABELLA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3512",
+      "description": "INTER-CONTINENTAL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3513",
+      "description": "WESTIN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3514",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3515",
+      "description": "RODEWAY INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3516",
+      "description": "LA QUINTA MOTOR INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3517",
+      "description": "AMERICANA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3518",
+      "description": "SOL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3519",
+      "description": "PULLMAN INTERNATIONAL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3520",
+      "description": "MERIDIEN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3521",
+      "description": "CREST HOTELS (see FORTE HOTELS)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3522",
+      "description": "TOKYO HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3523",
+      "description": "PENNSULA HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3524",
+      "description": "WELCOMGROUP HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3525",
+      "description": "DUNFEY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3526",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3527",
+      "description": "DOWNTOWNER-PASSPORT HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3528",
+      "description": "RED LION HOTELS, RED LION INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3529",
+      "description": "CP HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3530",
+      "description": "RENAISSANCE HOTELS, STOUFFER HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3531",
+      "description": "ASTIR HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3532",
+      "description": "SUN ROUTE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3533",
+      "description": "HOTEL IBIS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3534",
+      "description": "SOUTHERN PACIFIC HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3535",
+      "description": "HILTON INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3536",
+      "description": "AMFAC HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3537",
+      "description": "ANA HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3538",
+      "description": "CONCORDE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3539",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3540",
+      "description": "IBEROTEL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3541",
+      "description": "HOTEL OKURA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3542",
+      "description": "ROYAL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3543",
+      "description": "FOUR SEASONS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3544",
+      "description": "CIGA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3545",
+      "description": "SHANGRI-LA INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3546",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3547",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3548",
+      "description": "HOTELES MELIA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3549",
+      "description": "AUBERGE DES GOVERNEURS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3550",
+      "description": "REGAL 8 INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3551",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3552",
+      "description": "COAST HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3553",
+      "description": "PARK INNS INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3554",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3555",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3556",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3557",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3558",
+      "description": "JOLLY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3559",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3560",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3561",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3562",
+      "description": "COMFORT INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3563",
+      "description": "JOURNEY’S END MOTLS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3564",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3565",
+      "description": "RELAX INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3566",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3567",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3568",
+      "description": "LADBROKE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3569",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3570",
+      "description": "FORUM HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3571",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3572",
+      "description": "MIYAKO HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3573",
+      "description": "SANDMAN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3574",
+      "description": "VENTURE INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3575",
+      "description": "VAGABOND HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3576",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3577",
+      "description": "MANDARIN ORIENTAL HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3578",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3579",
+      "description": "HOTEL MERCURE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3580",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3581",
+      "description": "DELTA HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3582",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3583",
+      "description": "SAS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3584",
+      "description": "PRINCESS HOTELS INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3585",
+      "description": "HUNGAR HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3586",
+      "description": "SOKOS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3587",
+      "description": "DORAL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3588",
+      "description": "HELMSLEY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3589",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3590",
+      "description": "FAIRMONT HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3591",
+      "description": "SONESTA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3592",
+      "description": "OMNI HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3593",
+      "description": "CUNARD HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3594",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3595",
+      "description": "HOSPITALITY INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3596",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3597",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3598",
+      "description": "REGENT INTERNATIONAL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3599",
+      "description": "PANNONIA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3600",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3601",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3602",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3603",
+      "description": "NOAH’S HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3604",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3605",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3606",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3607",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3608",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3609",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3610",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3611",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3612",
+      "description": "MOVENPICK HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3613",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3614",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3615",
+      "description": "TRAVELODGE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3616",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3617",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3618",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3619",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3620",
+      "description": "TELFORD INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3621",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3622",
+      "description": "MERLIN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3623",
+      "description": "DORINT HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3624",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3625",
+      "description": "HOTLE UNIVERSALE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3626",
+      "description": "PRINCE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3627",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3628",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3629",
+      "description": "DAN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3630",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3631",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3632",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3633",
+      "description": "RANK HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3634",
+      "description": "SWISSOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3635",
+      "description": "RESO HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3636",
+      "description": "SAROVA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3637",
+      "description": "RAMADA INNS, RAMADA LIMITED",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3638",
+      "description": "HO JO INN, HOWARD JOHNSON",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3639",
+      "description": "MOUNT CHARLOTTE THISTLE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3640",
+      "description": "HYATT HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3641",
+      "description": "SOFITEL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3642",
+      "description": "NOVOTEL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3643",
+      "description": "STEIGENBERGER HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3644",
+      "description": "ECONO LODGES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3645",
+      "description": "QUEENS MOAT HOUSES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3646",
+      "description": "SWALLOW HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3647",
+      "description": "HUSA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3648",
+      "description": "DE VERE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3649",
+      "description": "RADISSON HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3650",
+      "description": "RED ROOK INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3651",
+      "description": "IMPERIAL LONDON HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3652",
+      "description": "EMBASSY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3653",
+      "description": "PENTA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3654",
+      "description": "LOEWS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3655",
+      "description": "SCANDIC HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3656",
+      "description": "SARA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3657",
+      "description": "OBEROI HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3658",
+      "description": "OTANI HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3659",
+      "description": "TAJ HOTELS INTERNATIONAL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3660",
+      "description": "KNIGHTS INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3661",
+      "description": "METROPOLE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3662",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3663",
+      "description": "HOTELES EL PRESIDENTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3664",
+      "description": "FLAG INN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3665",
+      "description": "HAMPTON INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3666",
+      "description": "STAKIS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3667",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3668",
+      "description": "MARITIM HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3669",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3670",
+      "description": "ARCARD HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3671",
+      "description": "ARCTIA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3672",
+      "description": "CAMPANIEL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3673",
+      "description": "IBUSZ HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3674",
+      "description": "RANTASIPI HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3675",
+      "description": "INTERHOTEL CEDOK",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3676",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3677",
+      "description": "CLIMAT DE FRANCE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3678",
+      "description": "CUMULUS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3679",
+      "description": "DANUBIUS HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3680",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3681",
+      "description": "ADAMS MARK HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3682",
+      "description": "ALLSTAR INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3683",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3684",
+      "description": "BUDGET HOST INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3685",
+      "description": "BUDGETEL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3686",
+      "description": "SUISSE CHALETS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3687",
+      "description": "CLARION HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3688",
+      "description": "COMPRI HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3689",
+      "description": "CONSORT HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3690",
+      "description": "COURTYARD BY MARRIOTT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3691",
+      "description": "DILLION INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3692",
+      "description": "DOUBLETREE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3693",
+      "description": "DRURY INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3694",
+      "description": "ECONOMY INNS OF AMERICA",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3695",
+      "description": "EMBASSY SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3696",
+      "description": "EXEL INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3697",
+      "description": "FARFIELD HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3698",
+      "description": "HARLEY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3699",
+      "description": "MIDWAY MOTOR LODGE",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3700",
+      "description": "MOTEL 6",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3701",
+      "description": "GUEST QUARTERS (Formally PICKETT SUITE HOTELS)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3702",
+      "description": "THE REGISTRY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3703",
+      "description": "RESIDENCE INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3704",
+      "description": "ROYCE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3705",
+      "description": "SANDMAN INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3706",
+      "description": "SHILO INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3707",
+      "description": "SHONEY’S INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3708",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3709",
+      "description": "SUPER8 MOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3710",
+      "description": "THE RITZ CARLTON HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3711",
+      "description": "FLAG INNS (AUSRALIA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3712",
+      "description": "GOLDEN CHAIN HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3713",
+      "description": "QUALITY PACIFIC HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3714",
+      "description": "FOUR SEASONS HOTEL (AUSTRALIA)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3715",
+      "description": "FARIFIELD INN",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3716",
+      "description": "CARLTON HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3717",
+      "description": "CITY LODGE HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3718",
+      "description": "KAROS HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3719",
+      "description": "PROTEA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3720",
+      "description": "SOUTHERN SUN HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3721",
+      "description": "HILTON CONRAD",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3722",
+      "description": "WYNDHAM HOTEL AND RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3723",
+      "description": "RICA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3724",
+      "description": "INER NOR HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3725",
+      "description": "SEAINES PLANATION",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3726",
+      "description": "RIO SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3727",
+      "description": "BROADMOOR HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3728",
+      "description": "BALLY’S HOTEL AND CASINO",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3729",
+      "description": "JOHN ASCUAGA’S NUGGET",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3730",
+      "description": "MGM GRAND HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3731",
+      "description": "HARRAH’S HOTELS AND CASINOS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3732",
+      "description": "OPRYLAND HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3733",
+      "description": "BOCA RATON RESORT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3734",
+      "description": "HARVEY/BRISTOL HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3735",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3736",
+      "description": "COLORADO BELLE/EDGEWATER RESORT",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3737",
+      "description": "RIVIERA HOTEL AND CASINO",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3738",
+      "description": "TROPICANA RESORT AND CASINO",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3739",
+      "description": "WOODSIDE HOTELS AND RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3740",
+      "description": "TOWNPLACE SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3741",
+      "description": "MILLENIUM BROADWAY HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3742",
+      "description": "CLUB MED",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3743",
+      "description": "BILTMORE HOTEL AND SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3744",
+      "description": "CAREFREE RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3745",
+      "description": "ST. REGIS HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3746",
+      "description": "THE ELIOT HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3747",
+      "description": "CLUBCORP/CLUB RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3748",
+      "description": "WELESLEY INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3749",
+      "description": "THE BEVERLY HILLS HOTEL",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3750",
+      "description": "CROWNE PLAZA HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3751",
+      "description": "HOMEWOOD SUITES",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3752",
+      "description": "PEABODY HOTELS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3753",
+      "description": "GREENBRIAH RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3754",
+      "description": "AMELIA ISLAND PLANATION",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3755",
+      "description": "THE HOMESTEAD",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3756",
+      "description": "SOUTH SEAS RESORTS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3757",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3758",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3759",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3760",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3761",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3762",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3763",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3764",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3765",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3766",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3767",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3768",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3769",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3770",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3771",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3772",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3773",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3774",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3775",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3776",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3777",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3778",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3779",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3780",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3781",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3782",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3783",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3784",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3785",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3786",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3787",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3788",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3789",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3790",
+      "description": "Hotels/Motels/Inns/Resorts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3816",
+      "description": "Home2Suites",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "3835",
+      "description": "* MASTERS ECONOMY INNS",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4011",
+      "description": "Railroads",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4111",
+      "description": "Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation.",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "4112",
+      "description": "Passenger Railways",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4119",
+      "description": "Ambulance Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4121",
+      "description": "Taxicabs and Limousines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4131",
+      "description": "Bus Lines, Including Charters, Tour Buses",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4214",
+      "description": "Motor Freight Carriers, Moving and Storage Companies, Trucking – Local/Long Distance, Delivery Services – Local",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4215",
+      "description": "Courier Services – Air or Ground, Freight forwarders",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4225",
+      "description": "Public warehousing, Storage",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4411",
+      "description": "Cruise and Steamship Lines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4457",
+      "description": "Boat Rentals and Leases",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4468",
+      "description": "Marinas, Marine Service, and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4511",
+      "description": "Airlines, Air Carriers ( not listed elsewhere)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "4582",
+      "description": "Airports, Airport Terminals, Flying Fields",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4722",
+      "description": "Travel Agencies and Tour Operations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4723",
+      "description": "Package Tour Operators (For use in Germany only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4784",
+      "description": "Toll and Bridge Fees",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4789",
+      "description": "Transportation Services, Not elsewhere classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4812",
+      "description": "Telecommunications Equipment including telephone sales",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4814",
+      "description": "Fax services, Telecommunication Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "4815",
+      "description": "VisaPhone",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4816",
+      "description": "Computer Network Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4821",
+      "description": "Telegraph services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4829",
+      "description": "Money Orders – Wire Transfer",
+      "risk_tier": "HIGH",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "4899",
+      "description": "Cable and other pay television (previously Cable Services)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "4900",
+      "description": "Electric, Gas, Sanitary and Water Utilities",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5013",
+      "description": "Motor vehicle supplies and new parts",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5021",
+      "description": "Office and Commercial Furniture",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5039",
+      "description": "Construction Materials, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5044",
+      "description": "Office, Photographic, Photocopy, and Microfilm Equipment",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5045",
+      "description": "Computers, Computer Peripheral Equipment, Software",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5046",
+      "description": "Commercial Equipment, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5047",
+      "description": "Medical, Dental Ophthalmic, Hospital Equipment and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5051",
+      "description": "Metal Service Centers and Offices",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5065",
+      "description": "Electrical Parts and Equipment",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5072",
+      "description": "Hardware Equipment and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5074",
+      "description": "Plumbing and Heating Equipment and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5085",
+      "description": "Industrial Supplies, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5094",
+      "description": "Precious Stones and Metals, Watches and Jewelry",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5099",
+      "description": "Durable Goods, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5111",
+      "description": "Stationery, Office Supplies, Printing, and Writing Paper",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5122",
+      "description": "Drugs, Drug Proprietors, and Druggist’s Sundries",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5131",
+      "description": "Piece Goods, Notions, and Other Dry Goods",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5137",
+      "description": "Men’s Women’s and Children’s Uniforms and Commercial Clothing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5139",
+      "description": "Commercial Footwear",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5169",
+      "description": "Chemicals and Allied Products, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5172",
+      "description": "Petroleum and Petroleum Products",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5192",
+      "description": "Books, Periodicals, and Newspapers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5193",
+      "description": "Florists’ Supplies, Nursery Stock and Flowers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5198",
+      "description": "Paints, Varnishes, and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5199",
+      "description": "Non-durable Goods, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5200",
+      "description": "Home Supply Warehouse Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5211",
+      "description": "Lumber and Building Materials Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5231",
+      "description": "Glass, Paint, and Wallpaper Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5251",
+      "description": "Hardware Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5261",
+      "description": "Nurseries – Lawn and Garden Supply Store",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5271",
+      "description": "Mobile Home Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5300",
+      "description": "Wholesale Clubs",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5309",
+      "description": "Duty Free Store",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5310",
+      "description": "Discount Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5311",
+      "description": "Department Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5331",
+      "description": "Variety Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5399",
+      "description": "Misc. General Merchandise",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5411",
+      "description": "Grocery Stores, Supermarkets",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5422",
+      "description": "Meat Provisioners – Freezer and Locker",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5441",
+      "description": "Candy, Nut, and Confectionery Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5451",
+      "description": "Dairy Products Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5462",
+      "description": "Bakeries",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5499",
+      "description": "Misc. Food Stores – Convenience Stores and Specialty Markets",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5511",
+      "description": "Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5521",
+      "description": "Automobile and Truck Dealers (Used Only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5531",
+      "description": "Automobile Supply Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5532",
+      "description": "Automotive Tire Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5533",
+      "description": "Automotive Parts, Accessories Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5541",
+      "description": "Service Stations ( with or without ancillary services)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5542",
+      "description": "Automated Fuel Dispensers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5551",
+      "description": "Boat Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5561",
+      "description": "Recreational and Utility Trailers, Camp Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5571",
+      "description": "Motorcycle Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5592",
+      "description": "Motor Home Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5598",
+      "description": "Snowmobile Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5599",
+      "description": "Miscellaneous Auto Dealers ",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5611",
+      "description": "Men’s and Boy’s Clothing and Accessories Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5621",
+      "description": "Women’s Ready-to-Wear Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5631",
+      "description": "Women’s Accessory and Specialty Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5641",
+      "description": "Children’s and Infant’s Wear Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5651",
+      "description": "Family Clothing Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5655",
+      "description": "Sports Apparel, Riding Apparel Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5661",
+      "description": "Shoe Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5681",
+      "description": "Furriers and Fur Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5691",
+      "description": "Men’s and Women’s Clothing Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5697",
+      "description": "Tailors, Seamstress, Mending, and Alterations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5698",
+      "description": "Wig and Toupee Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5699",
+      "description": "Miscellaneous Apparel and Accessory Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5712",
+      "description": "Furniture, Home Furnishings, and Equipment Stores, ExceptAppliances",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5713",
+      "description": "Floor Covering Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5714",
+      "description": "Drapery, Window Covering and Upholstery Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5718",
+      "description": "Fireplace, Fireplace Screens, and Accessories Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5719",
+      "description": "Miscellaneous Home Furnishing Specialty Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5722",
+      "description": "Household Appliance Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5732",
+      "description": "Electronic Sales",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5733",
+      "description": "Music Stores, Musical Instruments, Piano Sheet Music",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5734",
+      "description": "Computer Software Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5735",
+      "description": "Record Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5811",
+      "description": "Caterers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5812",
+      "description": "Eating places and Restaurants",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5813",
+      "description": "Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail lounges, Nightclubs and Discotheques",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5814",
+      "description": "Fast Food Restaurants",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5815",
+      "description": "Digital Goods: Media, Books, Movies, Music",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5816",
+      "description": "Digital Goods: Games",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5817",
+      "description": "Digital Goods: Applications (Excludes Games)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5818",
+      "description": "Digital Goods: Large Digital Goods Merchant",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5832",
+      "description": "Antique Shops – Sales, Repairs, and Restoration Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5912",
+      "description": "Drug Stores and Pharmacies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5921",
+      "description": "Package Stores – Beer, Wine, and Liquor",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5931",
+      "description": "Used Merchandise and Secondhand Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5932",
+      "description": "Antique Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5933",
+      "description": "Pawn Shops and Salvage Yards",
+      "risk_tier": "HIGH",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5935",
+      "description": "Wrecking and Salvage Yards",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5937",
+      "description": "Antique Reproductions",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5940",
+      "description": "Bicycle Shops – Sales and Service",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5941",
+      "description": "Sporting Goods Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5942",
+      "description": "Book Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5943",
+      "description": "Stationery Stores, Office and School Supply Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5944",
+      "description": "Watch, Clock, Jewelry, and Silverware Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "5945",
+      "description": "Hobby, Toy, and Game Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5946",
+      "description": "Camera and Photographic Supply Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5947",
+      "description": "Card Shops, Gift, Novelty, and Souvenir Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5948",
+      "description": "Leather Goods Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5949",
+      "description": "Sewing, Needle, Fabric, and Price Goods Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5950",
+      "description": "Glassware/Crystal Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5960",
+      "description": "Direct Marketing- Insurance Service",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5961",
+      "description": "Mail Order Houses Including Catalog Order Stores, Book/Record Clubs (No longer permitted for U.S. original presentments)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5962",
+      "description": "Direct Marketing – Travel Related Arrangements Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5963",
+      "description": "Door-to-Door Sales",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5964",
+      "description": "Direct Marketing – Catalog Merchant",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5965",
+      "description": "Direct Marketing – Catalog and Catalog and Retail Merchant",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5966",
+      "description": "Direct Marketing- Outbound Telemarketing Merchant",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5967",
+      "description": "Direct Marketing – Inbound Teleservices Merchant",
+      "risk_tier": "HIGH",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5968",
+      "description": "Direct Marketing – Continuity/Subscription Merchant",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5969",
+      "description": "Direct Marketing – Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5970",
+      "description": "Artist’s Supply and Craft Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5971",
+      "description": "Art Dealers and Galleries",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5972",
+      "description": "Stamp and Coin Stores – Philatelic and Numismatic Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5973",
+      "description": "Religious Goods Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5975",
+      "description": "Hearing Aids – Sales, Service, and Supply Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5976",
+      "description": "Orthopedic Goods Prosthetic Devices",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5977",
+      "description": "Cosmetic Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5978",
+      "description": "Typewriter Stores – Sales, Rental, Service",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5983",
+      "description": "Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5992",
+      "description": "Florists",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5993",
+      "description": "Cigar Stores and Stands",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5994",
+      "description": "News Dealers and Newsstands",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5995",
+      "description": "Pet Shops, Pet Foods, and Supplies Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5996",
+      "description": "Swimming Pools – Sales, Service, and Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5997",
+      "description": "Electric Razor Stores – Sales and Service",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5998",
+      "description": "Tent and Awning Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "5999",
+      "description": "Miscellaneous and Specialty Retail Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "6010",
+      "description": "Financial Institutions – Manual Cash Disbursements",
+      "risk_tier": "HIGH",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6011",
+      "description": "Financial Institutions – Manual Cash Disbursements",
+      "risk_tier": "HIGH",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "6012",
+      "description": "Financial Institutions – Merchandise and Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6051",
+      "description": "Non-Financial Institutions – Foreign Currency, Money Orders (not wire transfer) and Travelers Cheques",
+      "risk_tier": "HIGH",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "6211",
+      "description": "Security Brokers/Dealers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6300",
+      "description": "Insurance Sales, Underwriting, and Premiums",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6381",
+      "description": "Insurance Premiums, (no longer valid for first presentment work)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6399",
+      "description": "Insurance, Not Elsewhere Classified ( no longer valid forfirst presentment work)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "6513",
+      "description": "Real Estate Agents and Managers - Rentals",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7011",
+      "description": "Lodging – Hotels, Motels, Resorts, Central Reservation Services (not elsewhere classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "7012",
+      "description": "Timeshares",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7032",
+      "description": "Sporting and Recreational Camps",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7033",
+      "description": "Trailer Parks and Camp Grounds",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7210",
+      "description": "Laundry, Cleaning, and Garment Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7211",
+      "description": "Laundry – Family and Commercial",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7216",
+      "description": "Dry Cleaners",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7217",
+      "description": "Carpet and Upholstery Cleaning",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7221",
+      "description": "Photographic Studios",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7230",
+      "description": "Barber and Beauty Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7251",
+      "description": "Shop Repair Shops and Shoe Shine Parlors, and Hat Cleaning Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7261",
+      "description": "Funeral Service and Crematories",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7273",
+      "description": "Dating and Escort Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7276",
+      "description": "Tax Preparation Service",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7277",
+      "description": "Counseling Service – Debt, Marriage, Personal",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7278",
+      "description": "Buying/Shopping Services, Clubs",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7296",
+      "description": "Clothing Rental – Costumes, Formal Wear, Uniforms",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7297",
+      "description": "Massage Parlors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7298",
+      "description": "Health and Beauty Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7299",
+      "description": "Miscellaneous Personal Services ( not elsewhere classifies)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7311",
+      "description": "Advertising Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7321",
+      "description": "Consumer Credit Reporting Agencies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7332",
+      "description": "Blueprinting and Photocopying Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7333",
+      "description": "Commercial Photography, Art and Graphics",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7338",
+      "description": "Quick Copy, Reproduction and Blueprinting Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7339",
+      "description": "Stenographic and Secretarial Support Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7342",
+      "description": "Exterminating and Disinfecting Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7349",
+      "description": "Cleaning and Maintenance, Janitorial Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7361",
+      "description": "Employment Agencies, Temporary Help Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7372",
+      "description": "Computer Programming, Integrated Systems Design and Data Processing Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7375",
+      "description": "Information Retrieval Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7379",
+      "description": "Computer Maintenance and Repair Services, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7392",
+      "description": "Management, Consulting, and Public Relations Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7393",
+      "description": "Protective and Security Services – Including Armored Carsand Guard Dogs",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7394",
+      "description": "Equipment Rental and Leasing Services, Tool Rental, Furniture Rental, and Appliance Rental",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7395",
+      "description": "Photofinishing Laboratories, Photo Developing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7399",
+      "description": "Business Services, Not Elsewhere Classified",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7511",
+      "description": "Truck Stop",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7512",
+      "description": "Car Rental Companies ( Not Listed Below)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7513",
+      "description": "Truck and Utility Trailer Rentals",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7519",
+      "description": "Motor Home and Recreational Vehicle Rentals",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7523",
+      "description": "Automobile Parking Lots and Garages",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7531",
+      "description": "Automotive Body Repair Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7534",
+      "description": "Tire Re-treading and Repair Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7535",
+      "description": "Paint Shops – Automotive",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7538",
+      "description": "Automotive Service Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7542",
+      "description": "Car Washes",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7549",
+      "description": "Towing Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7622",
+      "description": "Radio Repair Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7623",
+      "description": "Air Conditioning and Refrigeration Repair Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7629",
+      "description": "Electrical And Small Appliance Repair Shops",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7631",
+      "description": "Watch, Clock, and Jewelry Repair",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7641",
+      "description": "Furniture, Furniture Repair, and Furniture Refinishing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7692",
+      "description": "Welding Repair",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7699",
+      "description": "Repair Shops and Related Services –Miscellaneous",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7800",
+      "description": "Government-Owned Lotteries",
+      "risk_tier": "HIGH",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7801",
+      "description": "Government-Licensed On-Line Casinos (On-Line Gambling)",
+      "risk_tier": "HIGH",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7802",
+      "description": "Government-Licensed Horse/Dog Racing",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7829",
+      "description": "Motion Pictures and Video Tape Production and Distribution",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7832",
+      "description": "Motion Picture Theaters",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "7841",
+      "description": "Video Tape Rental Stores",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7911",
+      "description": "Dance Halls, Studios and Schools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7922",
+      "description": "Theatrical Producers (Except Motion Pictures), Ticket Agencies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7929",
+      "description": "Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7932",
+      "description": "Billiard and Pool Establishments",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7933",
+      "description": "Bowling Alleys",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7941",
+      "description": "Commercial Sports, Athletic Fields, Professional Sport Clubs, and Sport Promoters",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7991",
+      "description": "Tourist Attractions and Exhibits",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7992",
+      "description": "Golf Courses – Public",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7993",
+      "description": "Video Amusement Game Supplies",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7994",
+      "description": "Video Game Arcades/Establishments",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7995",
+      "description": "Betting (including Lottery Tickets, Casino Gaming Chips, Off-track Betting and Wagers at Race Tracks)",
+      "risk_tier": "HIGH",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "7996",
+      "description": "Amusement Parks, Carnivals, Circuses, Fortune Tellers",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7997",
+      "description": "Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7998",
+      "description": "Aquariums, Sea-aquariums, Dolphinariums",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "7999",
+      "description": "Recreation Services (Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8011",
+      "description": "Doctors and Physicians (Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": true
+    },
+    {
+      "mcc": "8021",
+      "description": "Dentists and Orthodontists",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8031",
+      "description": "Osteopaths",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8041",
+      "description": "Chiropractors",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8042",
+      "description": "Optometrists and Ophthalmologists",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8043",
+      "description": "Opticians, Opticians Goods and Eyeglasses",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8044",
+      "description": "Opticians, Optical Goods, and Eyeglasses (no longer validfor first presentments)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8049",
+      "description": "Podiatrists and Chiropodists",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8050",
+      "description": "Nursing and Personal Care Facilities",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8062",
+      "description": "Hospitals",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8071",
+      "description": "Medical and Dental Laboratories",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8099",
+      "description": "Medical Services and Health Practitioners (Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8111",
+      "description": "Legal Services and Attorneys",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8211",
+      "description": "Elementary and Secondary Schools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8220",
+      "description": "Colleges, Junior Colleges, Universities, and ProfessionalSchools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8241",
+      "description": "Correspondence Schools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8244",
+      "description": "Business and Secretarial Schools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8249",
+      "description": "Vocational Schools and Trade Schools",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8299",
+      "description": "Schools and Educational Services ( Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8351",
+      "description": "Child Care Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8398",
+      "description": "Charitable and Social Service Organizations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8641",
+      "description": "Civic, Fraternal, and Social Associations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8651",
+      "description": "Political Organizations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8661",
+      "description": "Religious Organizations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8675",
+      "description": "Automobile Associations",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8699",
+      "description": "Membership Organizations ( Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8734",
+      "description": "Testing Laboratories ( non-medical)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8911",
+      "description": "Architectural – Engineering and Surveying Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8931",
+      "description": "Accounting, Auditing, and Bookkeeping Services",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "8999",
+      "description": "Professional Services ( Not Elsewhere Defined)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9211",
+      "description": "Court Costs, including Alimony and Child Support",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9222",
+      "description": "Fines",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9223",
+      "description": "Bail and Bond Payments",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9311",
+      "description": "Tax Payments",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9399",
+      "description": "Government Services ( Not Elsewhere Classified)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9402",
+      "description": "Postal Services – Government Only",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9405",
+      "description": "Intra – Government Transactions",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9700",
+      "description": "Automated Referral Service ( For Visa Only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9701",
+      "description": "Visa Credential Service ( For Visa Only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9702",
+      "description": "GCAS Emergency Services ( For Visa Only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    },
+    {
+      "mcc": "9950",
+      "description": "Intra – Company Purchases ( For Visa Only)",
+      "risk_tier": "STANDARD",
+      "is_curated_banking": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "standard": "ISO 4217",
+  "base_currency": "IDR",
+  "currencies": [
+    { "code": "IDR", "numeric": "360", "name": "Indonesian Rupiah", "symbol": "Rp", "fx_to_idr": 1.0, "minor_units": 0 },
+    { "code": "SGD", "numeric": "702", "name": "Singapore Dollar", "symbol": "S$", "fx_to_idr": 11900.0, "minor_units": 2 },
+    { "code": "USD", "numeric": "840", "name": "US Dollar", "symbol": "$", "fx_to_idr": 15800.0, "minor_units": 2 },
+    { "code": "MYR", "numeric": "458", "name": "Malaysian Ringgit", "symbol": "RM", "fx_to_idr": 3600.0, "minor_units": 2 },
+    { "code": "JPY", "numeric": "392", "name": "Japanese Yen", "symbol": "¥", "fx_to_idr": 105.0, "minor_units": 0 },
+    { "code": "GBP", "numeric": "826", "name": "British Pound", "symbol": "£", "fx_to_idr": 20100.0, "minor_units": 2 }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Real-world geographic coordinates for Indonesian domestic cities and international payment hubs (used for Haversine Impossible Travel detection)",
+  "cities": [
+    { "city": "Jakarta", "country": "ID", "lat": -6.2088, "lon": 106.8456, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Surabaya", "country": "ID", "lat": -7.2575, "lon": 112.7521, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Bandung", "country": "ID", "lat": -6.9175, "lon": 107.6191, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Medan", "country": "ID", "lat": 3.5952, "lon": 98.6722, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Denpasar", "country": "ID", "lat": -8.6705, "lon": 115.2126, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Makassar", "country": "ID", "lat": -5.1477, "lon": 119.4327, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Semarang", "country": "ID", "lat": -6.9667, "lon": 110.4167, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Yogyakarta", "country": "ID", "lat": -7.7956, "lon": 110.3695, "currency": "IDR", "hub_type": "DOMESTIC" },
+    { "city": "Singapore", "country": "SG", "lat": 1.3521, "lon": 103.8198, "currency": "SGD", "hub_type": "INTERNATIONAL" },
+    { "city": "Kuala Lumpur", "country": "MY", "lat": 3.1390, "lon": 101.6869, "currency": "MYR", "hub_type": "INTERNATIONAL" },
+    { "city": "Tokyo", "country": "JP", "lat": 35.6762, "lon": 139.6503, "currency": "JPY", "hub_type": "INTERNATIONAL" },
+    { "city": "London", "country": "GB", "lat": 51.5072, "lon": -0.1276, "currency": "GBP", "hub_type": "INTERNATIONAL" },
+    { "city": "New York", "country": "US", "lat": 40.7128, "lon": -74.0060, "currency": "USD", "hub_type": "INTERNATIONAL" }
+  ]
+}

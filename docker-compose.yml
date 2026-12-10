@@ -1,0 +1,350 @@
+name: aegis-streamhouse
+
+# =============================================================================
+# Aegis Banking Data Streamhouse — Local Infrastructure (16 GB RAM Tuned)
+# Total Docker Memory Budget: ~5.2 GB across 9 core services
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. PostgreSQL 16 OLTP (Core Banking Source #1 — Logical Replication Enabled)
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: aegis-postgres
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-corebanking}
+      POSTGRES_USER: ${POSTGRES_USER:-aegis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aegis_secret}
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_wal_senders=4"
+      - "-c"
+      - "max_replication_slots=4"
+      - "-c"
+      - "shared_buffers=128MB"
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aegis} -d ${POSTGRES_DB:-corebanking}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 2. Redpanda (Kafka-Compatible Event Backbone + Built-in Schema Registry)
+  # ---------------------------------------------------------------------------
+  redpanda:
+    image: redpandadata/redpanda:v24.2.10
+    container_name: aegis-redpanda
+    restart: unless-stopped
+    mem_limit: 768m
+    command:
+      - redpanda
+      - start
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+      - --pandaproxy-addr internal://0.0.0.0:8082,external://0.0.0.0:18082
+      - --advertise-pandaproxy-addr internal://redpanda:8082,external://localhost:18082
+      - --schema-registry-addr internal://0.0.0.0:8081,external://0.0.0.0:18081
+      - --rpc-addr redpanda:33145
+      - --advertise-rpc-addr redpanda:33145
+      - --smp 1
+      - --memory 512M
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 0
+      - --check=false
+    ports:
+      - "19092:19092"
+      - "18081:18081"
+      - "18082:18082"
+      - "19644:9644"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - aegis-net
+
+  # One-shot topic & Schema Registry compatibility initializer
+  redpanda-init:
+    image: redpandadata/redpanda:v24.2.10
+    container_name: aegis-redpanda-init
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Creating Streamhouse topics in Redpanda..."
+        rpk topic create cdc.corebanking.customers -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
+        rpk topic create cdc.corebanking.accounts -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
+        rpk topic create cdc.corebanking.cards -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
+        rpk topic create cdc.corebanking.merchants -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
+        rpk topic create cdc.corebanking.fraud_case_actions -p 3 --brokers redpanda:9092 || true
+        rpk topic create raw.payment.transactions -p 3 --brokers redpanda:9092 || true
+        rpk topic create curated.payment.enriched_transactions -p 3 --brokers redpanda:9092 || true
+        rpk topic create curated.risk.fraud_alerts -p 3 --brokers redpanda:9092 || true
+        rpk topic create curated.risk.account_live_state -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
+        rpk topic create dlq.payment.transactions -p 3 --brokers redpanda:9092 || true
+        echo "Setting Schema Registry global compatibility mode to BACKWARD..."
+        rpk registry mode set BACKWARD --schema-registry-url http://redpanda:8081 || true
+        echo "Redpanda initialization complete."
+    networks:
+      - aegis-net
+
+  # Redpanda Console UI (Inspect Topics, Live Messages, Schemas, Consumer Lag)
+  redpanda-console:
+    image: redpandadata/console:v2.7.2
+    container_name: aegis-redpanda-console
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      KAFKA_SCHEMAREGISTRY_ENABLED: "true"
+      KAFKA_SCHEMAREGISTRY_URLS: http://redpanda:8081
+      REDPANDA_ADMINAPI_ENABLED: "true"
+      REDPANDA_ADMINAPI_URLS: http://redpanda:9644
+    ports:
+      - "8080:8080"
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 3. Debezium Server (Core Banking OLTP CDC -> Redpanda)
+  # Modular: add a 2nd service pointing to ./debezium/source2 for a 2nd OLTP DB
+  # ---------------------------------------------------------------------------
+  debezium-corebanking:
+    image: quay.io/debezium/server:2.7.3.Final
+    container_name: aegis-debezium-corebanking
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redpanda-init:
+        condition: service_completed_successfully
+    environment:
+      JAVA_OPTS: "-Xms128m -Xmx320m"
+    ports:
+      - "8083:8080"
+    volumes:
+      - ./debezium/corebanking/application.properties:/debezium/conf/application.properties:ro
+      - debezium_corebanking_data:/debezium/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/q/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 4. MinIO (S3-Compatible Object Storage for Iceberg — Swap to AWS S3 via .env)
+  # Uses pgsty/minio mirror (drop-in replacement after minio/minio Hub removal)
+  # ---------------------------------------------------------------------------
+  minio:
+    image: pgsty/minio:latest
+    container_name: aegis-minio
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+    command: server /data --console-address ":9001"
+    ports:
+      - "9002:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aegis-net
+
+  # One-shot MinIO bucket initializer
+  minio-init:
+    image: pgsty/mc:latest
+    container_name: aegis-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mc alias set local http://minio:9000 ${AWS_ACCESS_KEY_ID:-minioadmin} ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+        mc mb --ignore-existing local/${S3_BUCKET:-aegis-lakehouse}
+        mc mb --ignore-existing local/flink-checkpoints
+        echo "MinIO buckets ready."
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 5. Apache Iceberg REST Catalog (Backed by PostgreSQL MVCC for Concurrent Commits)
+  # ---------------------------------------------------------------------------
+  iceberg-rest:
+    image: tabulario/iceberg-rest:1.6.0
+    container_name: aegis-iceberg-rest
+    restart: unless-stopped
+    mem_limit: 256m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+      AWS_REGION: ${S3_REGION:-us-east-1}
+      CATALOG_WAREHOUSE: ${ICEBERG_WAREHOUSE:-s3://aegis-lakehouse/warehouse}
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      CATALOG_S3_PATH__STYLE__ACCESS: ${S3_PATH_STYLE_ACCESS:-true}
+      CATALOG_CATALOG__IMPL: org.apache.iceberg.jdbc.JdbcCatalog
+      CATALOG_URI: jdbc:postgresql://postgres:5432/iceberg_catalog
+      CATALOG_JDBC_USER: ${POSTGRES_USER:-aegis}
+      CATALOG_JDBC_PASSWORD: ${POSTGRES_PASSWORD:-aegis_secret}
+    ports:
+      - "8181:8181"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8181'"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 6. Apache Flink 1.19 (Unified Shift-Left Streamhouse Compute Engine)
+  # ---------------------------------------------------------------------------
+  flink-jobmanager:
+    build:
+      context: ./flink
+      dockerfile: Dockerfile
+    image: aegis-flink:1.19.2
+    container_name: aegis-flink-jobmanager
+    restart: unless-stopped
+    mem_limit: 768m
+    command: jobmanager
+    depends_on:
+      redpanda-init:
+        condition: service_completed_successfully
+      iceberg-rest:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+      AWS_REGION: ${S3_REGION:-us-east-1}
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        jobmanager.memory.process.size: 640m
+        state.checkpoints.dir: s3a://flink-checkpoints/checkpoints
+        execution.checkpointing.interval: 30s
+        fs.s3a.endpoint: ${S3_ENDPOINT:-http://minio:9000}
+        fs.s3a.path.style.access: ${S3_PATH_STYLE_ACCESS:-true}
+        fs.s3a.access.key: ${AWS_ACCESS_KEY_ID:-minioadmin}
+        fs.s3a.secret.key: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./flink/sql:/opt/flink/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081/overview || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - aegis-net
+
+  flink-taskmanager:
+    build:
+      context: ./flink
+      dockerfile: Dockerfile
+    image: aegis-flink:1.19.2
+    container_name: aegis-flink-taskmanager
+    restart: unless-stopped
+    mem_limit: 1536m
+    command: taskmanager
+    depends_on:
+      flink-jobmanager:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+      AWS_REGION: ${S3_REGION:-us-east-1}
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 6
+        taskmanager.memory.process.size: 1280m
+        fs.s3a.endpoint: ${S3_ENDPOINT:-http://minio:9000}
+        fs.s3a.path.style.access: ${S3_PATH_STYLE_ACCESS:-true}
+        fs.s3a.access.key: ${AWS_ACCESS_KEY_ID:-minioadmin}
+        fs.s3a.secret.key: ${AWS_SECRET_ACCESS_KEY:-minioadmin123}
+    volumes:
+      - ./flink/sql:/opt/flink/sql:ro
+    networks:
+      - aegis-net
+
+  # ---------------------------------------------------------------------------
+  # 7. ClickHouse (Hot Serving Layer — <1s Latency, Lightning Table Equivalent)
+  # ---------------------------------------------------------------------------
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    container_name: aegis-clickhouse
+    restart: unless-stopped
+    mem_limit: 1024m
+    depends_on:
+      redpanda-init:
+        condition: service_completed_successfully
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-streamhouse_hot}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-aegis}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-aegis_hot_secret}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./clickhouse/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8123/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - aegis-net
+
+volumes:
+  postgres_data:
+  redpanda_data:
+  debezium_corebanking_data:
+  minio_data:
+  iceberg_catalog_data:
+  clickhouse_data:
+
+networks:
+  aegis-net:
+    driver: bridge
