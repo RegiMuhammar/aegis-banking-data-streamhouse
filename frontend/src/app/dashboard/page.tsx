@@ -1,245 +1,243 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import {
-  AccountRiskState,
-  api,
-  CardRecord,
-  CopilotInvestigation,
-  DlqEvent,
-  FraudAlert,
-  HotOverview,
-  IcebergTableMeta,
-  MerchantRecord,
-  SystemHealth,
-} from "@/lib/api";
-import { useTelemetryStream } from "@/hooks/useTelemetryStream";
-import { TopCommandBar } from "@/components/TopCommandBar";
+import React from "react";
+import Link from "next/link";
+import { useDashboard } from "@/components/dashboard/DashboardContext";
+import { TechnicalDisclosure } from "@/components/dashboard/TechnicalDisclosure";
 import { PipelineFlowMonitor } from "@/components/PipelineFlowMonitor";
-import { CoreBankingWorkbench } from "@/components/CoreBankingWorkbench";
-import { HotServingPanel } from "@/components/HotServingPanel";
-import { ColdLakehousePanel } from "@/components/ColdLakehousePanel";
-import { CopilotDrawer } from "@/components/CopilotDrawer";
+import { formatNumber } from "@/lib/format";
 
-type MainTab = "simulator" | "hot" | "cold";
+const FRAUD_RULES = [
+  {
+    code: "VELOCITY_ATTACK",
+    label: "Velocity & Card Testing",
+    desc: "Rapid burst or micro-probe attempts within a 2-minute window.",
+  },
+  {
+    code: "IMPOSSIBLE_TRAVEL",
+    label: "Impossible Travel",
+    desc: "Physical card usage over 500 km apart within 30 minutes.",
+  },
+  {
+    code: "SPENDING_SPIKE",
+    label: "Spending Spike & Limit Breach",
+    desc: "Single payment exceeding daily limit or 3x customer 30-day average.",
+  },
+  {
+    code: "COMPROMISED_ENTITY",
+    label: "Frozen Card & Blacklisted Merchant",
+    desc: "Attempts on blocked cards or banned high-risk merchants via live CDC.",
+  },
+];
 
-export default function AegisDashboardPage() {
-  const telemetry = useTelemetryStream();
+export default function SystemOverviewPage() {
+  const {
+    telemetry,
+    health,
+    cards,
+    hotOverview,
+    alerts,
+    coldTables,
+    loading,
+  } = useDashboard();
 
-  const [activeTab, setActiveTab] = useState<MainTab>("simulator");
-  const [health, setHealth] = useState<SystemHealth | null>(null);
-  const [cards, setCards] = useState<CardRecord[]>([]);
-  const [merchants, setMerchants] = useState<MerchantRecord[]>([]);
-  const [hotOverview, setHotOverview] = useState<HotOverview | null>(null);
-  const [alerts, setAlerts] = useState<FraudAlert[]>([]);
-  const [accounts, setAccounts] = useState<AccountRiskState[]>([]);
-  const [dlqEvents, setDlqEvents] = useState<DlqEvent[]>([]);
-  const [coldTables, setColdTables] = useState<IcebergTableMeta[]>([]);
+  const totalColdRows = coldTables.reduce(
+    (sum, t) => sum + Number(t.total_records || 0),
+    0
+  );
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<{ msg: string; tone: "neutral" | "error" } | null>(null);
+  const ruleCounts: Record<string, number> = {};
+  for (const row of hotOverview?.rule_breakdown || []) {
+    ruleCounts[row.rule_code] = (ruleCounts[row.rule_code] || 0) + row.count;
+  }
+  const maxRule = Math.max(1, ...Object.values(ruleCounts));
 
-  const [copilotOpen, setCopilotOpen] = useState(false);
-  const [copilotLoading, setCopilotLoading] = useState(false);
-  const [copilotError, setCopilotError] = useState<string | null>(null);
-  const [copilotData, setCopilotData] = useState<CopilotInvestigation | null>(null);
-  const [copilotTxId, setCopilotTxId] = useState<string | null>(null);
+  const pipelineNodes = [
+    {
+      label: "Core Banking",
+      metric: `${formatNumber(cards.length)} cards`,
+      ok: health?.services?.postgres?.status === "healthy",
+      href: "/dashboard/core-banking",
+    },
+    {
+      label: "Flink Stream",
+      metric: `${health?.services?.flink?.running_jobs?.length ?? 0} running job`,
+      ok: health?.services?.flink?.status === "healthy",
+      href: "/dashboard/core-banking",
+    },
+    {
+      label: "Hot Path & AI",
+      metric: `${formatNumber(alerts.length)} alerts`,
+      ok: health?.services?.clickhouse_hot?.status === "healthy",
+      href: "/dashboard/hot-path",
+    },
+    {
+      label: "Cold Lakehouse",
+      metric: `${formatNumber(totalColdRows)} rows`,
+      ok: health?.services?.iceberg_cold?.status === "healthy",
+      href: "/dashboard/cold-lakehouse",
+    },
+  ];
 
-  const notify = useCallback((msg: string, tone: "neutral" | "error" = "neutral") => {
-    setNotice({ msg, tone });
-  }, []);
-
-  const refreshAll = useCallback(async () => {
-    try {
-      const [h, c, m, ho, al, acc, dlq, cold] = await Promise.all([
-        api.getHealth(),
-        api.listCards(undefined, 80),
-        api.listMerchants(80),
-        api.getHotOverview(),
-        api.listLiveAlerts(50),
-        api.listAccountRiskStates(50),
-        api.listDlqEvents(40),
-        api.getColdOverview(),
-      ]);
-      setHealth(h);
-      setCards(c.cards);
-      setMerchants(m.merchants);
-      setHotOverview(ho);
-      setAlerts(al.alerts);
-      setAccounts(acc.accounts);
-      setDlqEvents(dlq.events);
-      setColdTables(cold.tables);
-      setError(null);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Cannot reach FastAPI backend at http://localhost:8000"
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    refreshAll();
-    const timer = setInterval(refreshAll, 6000);
-    return () => clearInterval(timer);
-  }, [refreshAll]);
-
-  const handleInvestigateAlert = async (alert: FraudAlert) => {
-    setCopilotOpen(true);
-    setCopilotLoading(true);
-    setCopilotError(null);
-    setCopilotData(null);
-    setCopilotTxId(alert.tx_id);
-    try {
-      const res = await api.investigate({
-        alert_id: alert.alert_id,
-        account_id: alert.account_id,
-        card_id: alert.card_id,
-      });
-      setCopilotData(res);
-    } catch (err) {
-      setCopilotError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setCopilotLoading(false);
-    }
-  };
-
-  const handleInvestigateAccount = async (account: AccountRiskState) => {
-    setCopilotOpen(true);
-    setCopilotLoading(true);
-    setCopilotError(null);
-    setCopilotData(null);
-    setCopilotTxId(account.last_tx_id);
-    try {
-      const res = await api.investigate({ account_id: account.account_id });
-      setCopilotData(res);
-    } catch (err) {
-      setCopilotError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setCopilotLoading(false);
-    }
-  };
+  const pgCounts = health?.services?.postgres?.counts || {};
+  const subjects = health?.services?.redpanda_schema_registry?.subjects || [];
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      <TopCommandBar
-        health={health}
-        sseConnected={telemetry.connected}
-        onRefreshAll={refreshAll}
-        onNotify={notify}
-      />
-
-      <main className="mx-auto max-w-[1440px] space-y-5 px-4 py-5 sm:px-6">
-        {notice && (
-          <div
-            role="status"
-            className={`flex items-center justify-between gap-3 rounded-md border px-4 py-2.5 text-xs ${
-              notice.tone === "error"
-                ? "border-red-200 bg-red-50 text-red-800"
-                : "border-border bg-surface text-ink"
-            }`}
-          >
-            <span>{notice.msg}</span>
-            <button
-              type="button"
-              onClick={() => setNotice(null)}
-              className="rounded px-2 py-0.5 text-[11px] text-muted hover:bg-subtle hover:text-ink"
-            >
-              Dismiss
-            </button>
+    <div className="space-y-6">
+      {/* SECTION 1: KEY METRICS & STREAMHOUSE FLOW */}
+      <section className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="grid grid-cols-2 divide-y divide-border sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="p-5">
+            <div className="text-xs font-medium text-muted">Processed Payments</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-ink">
+              {loading && !hotOverview ? "..." : formatNumber(hotOverview?.total_transactions)}
+            </div>
+            <div className="mt-1 text-xs text-muted">
+              {formatNumber(hotOverview?.monitored_accounts)} monitored accounts
+            </div>
           </div>
-        )}
 
-        <PipelineFlowMonitor
-          connected={telemetry.connected}
-          stageCounts={telemetry.stageCounts}
-          stageLastSeen={telemetry.stageLastSeen}
-          activeStages={telemetry.activeStages}
-          events={telemetry.events}
-          onClearLogs={telemetry.clearLocalLogs}
-          avgLiveLatencyMs={hotOverview?.avg_live_latency_ms ?? 0}
-        />
+          <div className="p-5">
+            <div className="text-xs font-medium text-muted">Fraud Alerts</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-ink">
+              {loading && !hotOverview ? "..." : formatNumber(hotOverview?.total_alerts)}
+            </div>
+            <div className="mt-1 text-xs text-red-700">
+              {formatNumber(hotOverview?.critical_alerts)} critical
+            </div>
+          </div>
 
-        <nav
-          aria-label="Streamhouse workbench sections"
-          className="flex flex-wrap items-center gap-1 border-b border-border"
-        >
-          {[
-            { id: "simulator" as const, label: "Core Banking OLTP & Attack Simulator" },
-            {
-              id: "hot" as const,
-              label: `Hot Serving Desk: ClickHouse (${alerts.length} alerts)`,
-            },
-            {
-              id: "cold" as const,
-              label: `Cold Lakehouse: Apache Iceberg (${coldTables.length} tables)`,
-            },
-          ].map((tab) => {
-            const active = activeTab === tab.id;
+          <div className="p-5">
+            <div className="text-xs font-medium text-muted">Detection Latency (P95)</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-ink">
+              {hotOverview && hotOverview.p95_live_latency_ms > 0
+                ? `${hotOverview.p95_live_latency_ms} ms`
+                : "N/A"}
+            </div>
+            <div className="mt-1 text-xs text-muted">Sub-second target</div>
+          </div>
+
+          <div className="p-5">
+            <div className="text-xs font-medium text-muted">Quarantined (DLQ)</div>
+            <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-ink">
+              {loading && !hotOverview ? "..." : formatNumber(hotOverview?.dlq_events)}
+            </div>
+            <div className="mt-1 text-xs text-muted">Invalid payloads blocked</div>
+          </div>
+        </div>
+
+        {/* Clean Clickable Pipeline Strip */}
+        <div className="grid grid-cols-2 gap-3 border-t border-border bg-canvas/50 p-4 sm:grid-cols-4">
+          {pipelineNodes.map((node) => (
+            <Link
+              key={node.label}
+              href={node.href}
+              className="flex items-center justify-between rounded-lg border border-border bg-surface px-3.5 py-2.5 transition-colors hover:border-blue-300 hover:bg-blue-50/30"
+            >
+              <div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-ink">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full ${
+                      health ? (node.ok ? "bg-emerald-500" : "bg-amber-500") : "bg-slate-300"
+                    }`}
+                  />
+                  {node.label}
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] text-muted">
+                  {node.metric}
+                </div>
+              </div>
+              <span className="text-xs text-muted">&rsaquo;</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 2: ACTIVE FRAUD RULES & ON-DEMAND TECHNICAL TRACE */}
+      <section className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-4">
+          <div>
+            <h2 className="text-sm font-semibold text-ink">
+              Active Fraud Detection Rules
+            </h2>
+            <p className="text-xs text-muted">
+              Real-time alerts triggered across banking risk policies.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/hot-path"
+            className="rounded-md bg-accent px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
+          >
+            Review Alerts
+          </Link>
+        </div>
+
+        <div className="divide-y divide-border px-5">
+          {FRAUD_RULES.map((rule) => {
+            const count = ruleCounts[rule.code] || 0;
+            const pct = count > 0 ? Math.max(6, Math.round((count / maxRule) * 100)) : 0;
             return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[42px] border-b-2 px-4 py-2 text-xs font-medium transition-colors ${
-                  active
-                    ? "border-accent text-ink"
-                    : "border-transparent text-muted hover:border-slate-300 hover:text-ink"
-                }`}
+              <div
+                key={rule.code}
+                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[1.2fr_1fr_auto] sm:items-center sm:gap-6"
               >
-                {tab.label}
-              </button>
+                <div>
+                  <div className="text-xs font-semibold text-ink">{rule.label}</div>
+                  <div className="mt-0.5 text-xs text-muted">{rule.desc}</div>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-subtle">
+                  <div
+                    className="h-full rounded-full bg-accent"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <div className="font-mono text-xs font-semibold tabular-nums text-ink sm:text-right">
+                  {formatNumber(count)} alerts
+                </div>
+              </div>
             );
           })}
-        </nav>
+        </div>
 
-        {activeTab === "simulator" && (
-          <CoreBankingWorkbench
-            cards={cards}
-            merchants={merchants}
-            loading={loading}
-            error={error}
-            onRefresh={refreshAll}
-            onNotify={notify}
-          />
-        )}
+        <TechnicalDisclosure
+          label="Technical Pipeline & Live SSE Logs"
+          hint="Subsystem health, Schema Registry, and real-time event trace"
+        >
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+              <div className="rounded-lg border border-border bg-surface p-3">
+                <div className="font-medium text-ink">PostgreSQL OLTP</div>
+                <div className="mt-1 font-mono text-[11px] text-muted">
+                  customers: {formatNumber(pgCounts.customers)} · cards: {formatNumber(pgCounts.cards)} · merchants: {formatNumber(pgCounts.merchants)}
+                </div>
+              </div>
+              <div className="rounded-lg border border-border bg-surface p-3">
+                <div className="font-medium text-ink">Redpanda Schema Registry</div>
+                <div className="mt-1 truncate font-mono text-[11px] text-muted">
+                  {subjects.length > 0 ? subjects.join(", ") : "No subjects registered"}
+                </div>
+              </div>
+              <div className="rounded-lg border border-border bg-surface p-3">
+                <div className="font-medium text-ink">AI Copilot Engine</div>
+                <div className="mt-1 truncate font-mono text-[11px] text-muted">
+                  {health?.services?.ai_copilot?.model || "rule-grounded-fallback"}
+                </div>
+              </div>
+            </div>
 
-        {activeTab === "hot" && (
-          <HotServingPanel
-            overview={hotOverview}
-            alerts={alerts}
-            accounts={accounts}
-            dlqEvents={dlqEvents}
-            loading={loading}
-            onInvestigateAlert={handleInvestigateAlert}
-            onInvestigateAccount={handleInvestigateAccount}
-          />
-        )}
-
-        {activeTab === "cold" && (
-          <ColdLakehousePanel
-            tables={coldTables}
-            loading={loading}
-            onRefresh={refreshAll}
-            onNotify={notify}
-          />
-        )}
-      </main>
-
-      <CopilotDrawer
-        open={copilotOpen}
-        loading={copilotLoading}
-        error={copilotError}
-        investigation={copilotData}
-        txId={copilotTxId}
-        onClose={() => setCopilotOpen(false)}
-        onActionRecorded={refreshAll}
-        onNotify={notify}
-      />
+            <PipelineFlowMonitor
+              connected={telemetry.connected}
+              stageCounts={telemetry.stageCounts}
+              stageLastSeen={telemetry.stageLastSeen}
+              activeStages={telemetry.activeStages}
+              events={telemetry.events}
+              onClearLogs={telemetry.clearLocalLogs}
+              avgLiveLatencyMs={hotOverview?.avg_live_latency_ms ?? 0}
+            />
+          </div>
+        </TechnicalDisclosure>
+      </section>
     </div>
   );
 }

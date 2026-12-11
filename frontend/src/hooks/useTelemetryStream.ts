@@ -22,7 +22,7 @@ const DEFAULT_COUNTS: Record<string, number> = {
   COPILOT: 0,
 };
 
-export function useTelemetryStream(): TelemetryState {
+export function useTelemetryStream(enabled = true): TelemetryState {
   const [connected, setConnected] = useState(false);
   const [stageCounts, setStageCounts] = useState<Record<string, number>>(DEFAULT_COUNTS);
   const [stageLastSeen, setStageLastSeen] = useState<Record<string, string | null>>({});
@@ -41,6 +41,11 @@ export function useTelemetryStream(): TelemetryState {
   };
 
   useEffect(() => {
+    if (!enabled) {
+      setConnected(false);
+      return;
+    }
+
     const es = new EventSource(`${API_BASE}/api/v1/stream/logs`);
 
     es.onopen = () => setConnected(true);
@@ -90,7 +95,7 @@ export function useTelemetryStream(): TelemetryState {
       es.close();
       Object.values(timersRef.current).forEach(clearTimeout);
     };
-  }, []);
+  }, [enabled]);
 
   return {
     connected,

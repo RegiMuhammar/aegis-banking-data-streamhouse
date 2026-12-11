@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  /* 60% Primary Neutral Canvas & Card Surfaces */
-  --canvas: #f8f9fb;
+  /* 60% Light Neutral Base (Canvas & Crisp White Surfaces) */
+  --canvas: #f5f7fa;
   --surface: #ffffff;
 
-  /* 30% Structural Neutral Surfaces, Hairlines & Ink Typography */
-  --subtle: #f1f3f6;
-  --border: #e2e6ec;
+  /* 30% Structural Neutrals, Subtle Hairlines & Ink Typography */
+  --subtle: #f1f5f9;
+  --border: #dde3ec;
   --ink: #0f172a;
   --muted: #526071;
 
-  /* 10% Restrained Primary Action Accent (Stripe Risk Desk Cobalt-Slate) */
+  /* 10% Single Primary Accent (Cobalt Blue) */
   --accent: #1d4ed8;
 }
 
@@ -41,7 +41,8 @@
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }

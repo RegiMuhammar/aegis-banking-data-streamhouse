@@ -142,6 +142,35 @@ export interface DlqEvent {
   rejected_at: string;
 }
 
+export interface HotTransaction {
+  tx_id: string;
+  card_id: string;
+  account_id: string;
+  customer_id: string;
+  customer_name: string;
+  kyc_tier: string;
+  merchant_id: string;
+  merchant_name: string;
+  mcc_code: string;
+  mcc_risk_tier: string;
+  amount: number;
+  amount_idr: number;
+  currency: string;
+  channel: string;
+  tx_city: string;
+  tx_country: string;
+  card_status: string;
+  account_status: string;
+  daily_limit: number;
+  avg_tx_amount_30d: number;
+  merchant_blacklisted: number;
+  is_flagged: number;
+  risk_score: number;
+  event_time: string;
+  processed_at: string;
+  processing_latency_ms: number;
+}
+
 export interface IcebergSnapshot {
   snapshot_id: string;
   parent_snapshot_id: string | null;
@@ -249,6 +278,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ daily_limit }),
     }),
+  updateAccountStatus: (accountId: string, status: string) =>
+    apiFetch(`/api/v1/corebanking/accounts/${encodeURIComponent(accountId)}/status`, {
+      method: "POST",
+      body: JSON.stringify({ status }),
+    }),
   toggleMerchantBlacklist: (merchantId: string, is_blacklisted: boolean) =>
     apiFetch(`/api/v1/corebanking/merchants/${encodeURIComponent(merchantId)}/blacklist`, {
       method: "POST",
@@ -295,6 +329,13 @@ export const api = {
   },
   listAccountRiskStates: (limit = 40) =>
     apiFetch<{ count: number; accounts: AccountRiskState[] }>(`/api/v1/hot/accounts?limit=${limit}`),
+  listRecentTransactions: (limit = 40, accountId?: string) => {
+    const qs = new URLSearchParams({ limit: String(limit) });
+    if (accountId) qs.set("account_id", accountId);
+    return apiFetch<{ count: number; transactions: HotTransaction[] }>(
+      `/api/v1/hot/transactions?${qs.toString()}`
+    );
+  },
   listDlqEvents: (limit = 40) =>
     apiFetch<{ count: number; events: DlqEvent[] }>(`/api/v1/hot/dlq?limit=${limit}`),
 

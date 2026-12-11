@@ -9,6 +9,7 @@ interface WalkthroughStep {
   title: string;
   action: string;
   outcome: string;
+  href: string;
 }
 
 const STEPS: WalkthroughStep[] = [
@@ -16,43 +17,49 @@ const STEPS: WalkthroughStep[] = [
     num: "01",
     short: "Populate OLTP",
     title: "Seed Core Banking in PostgreSQL",
-    action: "Click Populate OLTP on /dashboard to generate customers, ISO 7812 cards, and ISO 18245 merchants.",
+    action: "Open Core Banking & Traffic and click Populate OLTP Data to generate customers, ISO 7812 cards, and ISO 18245 merchants.",
     outcome: "Debezium streams WAL inserts into Redpanda CDC topics and warms Flink Temporal Join state.",
+    href: "/dashboard/core-banking",
   },
   {
     num: "02",
     short: "Trigger Attack",
     title: "Click Any Card Row to Launch Scenarios",
-    action: "Pick a card row and run Velocity, Impossible Travel, Spending Spike, Frozen Card CDC, or Bad DLQ Payload.",
+    action: "Pick a card row on Core Banking & Traffic and run Velocity, Impossible Travel, Spending Spike, Frozen Card CDC, or Corrupt DLQ Payload.",
     outcome: "Targeted events publish to raw.payment.transactions keyed by card_id.",
+    href: "/dashboard/core-banking",
   },
   {
     num: "03",
-    short: "Watch SSE Trace",
-    title: "Observe the Live 6-Stage Pipeline Monitor",
-    action: "Follow stage cards and filter structured SSE logs across OLTP_CDC, Redpanda, Flink, ClickHouse, and Iceberg.",
-    outcome: "Every transition logs exact millisecond latency and partition offsets in real time.",
+    short: "System Overview",
+    title: "Observe Executive SLA & Expand Live SSE Trace",
+    action: "Check executive posture on System Overview, then click the down-arrow Technical Layer to inspect live 6-stage SSE telemetry.",
+    outcome: "Every stage logs millisecond latency and partition offsets without cluttering the business summary.",
+    href: "/dashboard",
   },
   {
     num: "04",
     short: "Inspect Hot Desk",
     title: "Triage Sub-Second ClickHouse Alerts",
-    action: "Open Hot Serving Desk to review Live Fraud Alerts, ReplacingMergeTree Account State, and Shift-Left DLQ.",
+    action: "Open Hot Path & AI Copilot to review Fraud Alerts, Account Risk Profiles, Live Payments, and Quarantined DLQ.",
     outcome: "Valid alerts appear in <1s while malformed payloads stay isolated inside hot_dlq_events.",
+    href: "/dashboard/hot-path",
   },
   {
     num: "05",
     short: "Run AI Copilot",
     title: "Investigate with LangGraph + Groq LLM",
-    action: "Click Investigate on any alert. Verdict appears upfront; expand Process Trace or Hot/Cold Evidence on demand.",
-    outcome: "Click Block Card (OLTP + CDC) inside the drawer to enforce a live card freeze via PostgreSQL WAL.",
+    action: "Click Investigate on any alert. Business verdict appears upfront; expand LangGraph Trace or Hot/Cold Evidence with the down-arrow.",
+    outcome: "Click Block Card to enforce a live card freeze back into Core Banking PostgreSQL WAL.",
+    href: "/dashboard/hot-path",
   },
   {
     num: "06",
     short: "Audit Iceberg",
     title: "Time Travel, Compaction & Schema Evolution",
-    action: "Open Cold Lakehouse to compare two Iceberg snapshots via DuckDB, run PyIceberg compaction, or add a column.",
-    outcome: "Verify exact row delta across snapshots and see Parquet files compact down to 1 per partition.",
+    action: "Open Cold Path Lakehouse to compare two checkpoints, browse audited Parquet rows, or expand technical tools for Compaction and Schema Evolution.",
+    outcome: "Verify exact row delta across snapshots and see Parquet files compact cleanly.",
+    href: "/dashboard/cold-lakehouse",
   },
 ];
 
@@ -124,10 +131,10 @@ export function FeatureWalkthrough() {
             Next
           </button>
           <Link
-            href="/dashboard"
+            href={current.href}
             className="inline-flex min-h-[38px] items-center justify-center rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
           >
-            Try on Dashboard
+            Open Chapter {current.num}
           </Link>
         </div>
       </div>
