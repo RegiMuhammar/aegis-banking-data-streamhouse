@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { href: "#data-model", label: "Data Model" },
   { href: "#walkthrough", label: "Walkthrough" },
   { href: "#stack", label: "Tech Stack" },
-  { href: "#author", label: "Author" },
 ];
 
 export function LandingNavbar() {

@@ -5,54 +5,19 @@ import { ArchitectureInteractive } from "@/components/landing/ArchitectureIntera
 import { LangGraphVisual } from "@/components/landing/LangGraphVisual";
 import { DataModelExplorer } from "@/components/landing/DataModelExplorer";
 import { FeatureWalkthrough } from "@/components/landing/FeatureWalkthrough";
+import { UseCasesModalGrid } from "@/components/landing/UseCasesModalGrid";
 import {
   CardVelocityIcon,
   ClickHouseIcon,
   DebeziumIcon,
-  FilterDlqIcon,
   FlinkIcon,
-  GeoGlobeIcon,
   GraphNodeIcon,
   IcebergIcon,
   PostgresIcon,
   RedpandaIcon,
   S3BucketIcon,
   ShieldLockIcon,
-  SpikeChartIcon,
 } from "@/components/landing/TechIcons";
-
-const USE_CASES = [
-  {
-    title: "Velocity Attack & Card Testing",
-    threshold: ">= 5 tx / 2m or 3 micro-probes",
-    detail: "2-minute sliding window per card_id catches rapid carding bursts in ClickHouse Hot.",
-    icon: <CardVelocityIcon className="h-5 w-5" />,
-  },
-  {
-    title: "Impossible Travel (Geo-Velocity)",
-    threshold: "> 500 km within 30 min",
-    detail: "Stateful Haversine distance on POS/ATM/QRIS flags physical clones (e.g. Jakarta to London).",
-    icon: <GeoGlobeIcon className="h-5 w-5" />,
-  },
-  {
-    title: "Spending Spike & Limit Breach",
-    threshold: "> daily_limit or 3x 30d avg",
-    detail: "Live CDC Temporal Join enforces new daily limits in Flink immediately without batch sync.",
-    icon: <SpikeChartIcon className="h-5 w-5" />,
-  },
-  {
-    title: "Compromised Entity (Live CDC)",
-    threshold: "FROZEN card / Banned merchant",
-    detail: "PostgreSQL status mutations stream via Debezium WAL and block transactions in real time.",
-    icon: <ShieldLockIcon className="h-5 w-5" />,
-  },
-  {
-    title: "Shift-Left Data Contracts & DLQ",
-    threshold: "Invalid amount / currency / geo",
-    detail: "Schema Registry (BACKWARD) and Flink isolate corrupt payloads into dlq.payment.transactions.",
-    icon: <FilterDlqIcon className="h-5 w-5" />,
-  },
-];
 
 const STACK_GROUPS = [
   {
@@ -100,14 +65,13 @@ export default function AegisLandingPage() {
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_1.15fr] lg:py-16">
             <div>
               <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.08]">
-                Detect banking fraud in{" "}
-                <span className="font-mono text-accent">314 ms</span> on one Data
+                Catch banking fraud{" "}
+                <span className="text-accent">in real time</span> on one Data
                 Streamhouse.
               </h1>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-                Unify PostgreSQL Core Banking CDC and live payments inside Apache Flink, serving
-                sub-second alerts in ClickHouse and audit-ready Apache Iceberg snapshots with zero
-                batch ETL.
+                Unify transactional OLTP changes and live payments in one streaming layer for
+                instant risk alerts and audit-ready open lakehouse tables.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -125,18 +89,18 @@ export default function AegisLandingPage() {
                 </a>
               </div>
 
-              <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5">
+              <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-border pt-5 sm:grid-cols-3">
                 <div>
-                  <dt className="text-[11px] text-muted">Observed Flink</dt>
-                  <dd className="mt-0.5 font-mono text-sm font-bold text-ink">314–815 ms</dd>
+                  <dt className="text-[11px] font-medium text-muted">Single Stream Compute</dt>
+                  <dd className="mt-0.5 text-sm font-bold text-ink">Lower Pipeline Cost</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-muted">Fraud Engine</dt>
-                  <dd className="mt-0.5 font-mono text-sm font-bold text-ink">4 Rules + DLQ</dd>
+                  <dt className="text-[11px] font-medium text-muted">Sub-Second Serving</dt>
+                  <dd className="mt-0.5 text-sm font-bold text-ink">Limit Fraud Losses</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-muted">Local Footprint</dt>
-                  <dd className="mt-0.5 font-mono text-sm font-bold text-ink">9 Containers</dd>
+                  <dt className="text-[11px] font-medium text-muted">Open Table Format</dt>
+                  <dd className="mt-0.5 text-sm font-bold text-ink">Audit &amp; No Lock-In</dd>
                 </div>
               </dl>
             </div>
@@ -147,23 +111,18 @@ export default function AegisLandingPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* ARCHITECTURE (High-Contrast Dark Stripe Navy Band)                */}
+        {/* ARCHITECTURE (Confluent-Style Minimalist Light Streamhouse)       */}
         {/* ================================================================= */}
-        <section id="architecture" className="border-b border-slate-800 bg-[#0A1628] py-14 text-white">
+        <section id="architecture" className="border-b border-border bg-canvas py-14">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-xl">
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  Data Streamhouse Pipeline Architecture
-                </h2>
-                <p className="mt-2 text-sm text-slate-300">
-                  Shift-left processing runs once in Flink SQL and materializes live operational
-                  state alongside immutable open tables.
-                </p>
-              </div>
-              <span className="rounded-md border border-slate-700 bg-slate-900/80 px-3 py-1 font-mono text-xs text-blue-300">
-                7/7 E2E Integration Tests Passing
-              </span>
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Data Streamhouse Pipeline Architecture
+              </h2>
+              <p className="mt-2 text-sm text-muted">
+                One shift-left streaming pillar processes transactional changes and live payments
+                once, serving operational stores and open lakehouse tables together.
+              </p>
             </div>
 
             <div className="mt-7">
@@ -173,50 +132,30 @@ export default function AegisLandingPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* USE CASES (Compact Visual Cards on Clean White Canvas)            */}
+        {/* USE CASES (Modal-Inspired Dark Geometric Wireframe 3 + 2 Grid)    */}
         {/* ================================================================= */}
-        <section id="use-cases" className="border-b border-border bg-surface py-14">
+        <section id="use-cases" className="border-b border-slate-800 bg-[#080B10] py-16 text-white">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
-                <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                <h2 className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
                   Banking Fraud &amp; Governance Use Cases
                 </h2>
-                <p className="mt-2 text-sm text-muted">
-                  Five real-time scenarios triggerable directly from clickable Core Banking tables.
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Five real-time detection and data quality rules evaluated continuously in a single
+                  streaming pass.
                 </p>
               </div>
               <Link
                 href="/dashboard"
-                className="inline-flex min-h-[38px] items-center rounded-md border border-slate-300 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-subtle"
+                className="inline-flex min-h-[44px] items-center rounded-md border border-slate-700 bg-[#0F141D] px-4 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-slate-500 hover:bg-slate-800/70"
               >
                 Test Scenarios Live
               </Link>
             </div>
 
-            {/* Asymmetric 2 + 3 Visual Risk Cards with Crisp Elevation */}
-            <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-6">
-              {USE_CASES.map((uc, idx) => (
-                <div
-                  key={uc.title}
-                  className={`flex flex-col justify-between rounded-xl border border-slate-200 bg-surface p-5 shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition-colors hover:border-slate-300 ${
-                    idx < 2 ? "md:col-span-3" : "md:col-span-2"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-accent">
-                        {uc.icon}
-                      </span>
-                      <span className="rounded border border-slate-200 bg-canvas px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
-                        {uc.threshold}
-                      </span>
-                    </div>
-                    <h3 className="mt-3.5 text-sm font-semibold text-ink">{uc.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{uc.detail}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="mt-8">
+              <UseCasesModalGrid />
             </div>
           </div>
         </section>

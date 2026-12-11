@@ -19,6 +19,7 @@ frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/.turbo/
+*.tsbuildinfo
 npm-debug.log*
 
 # Local Data & External Kaggle CSVs (optional drop-ins)

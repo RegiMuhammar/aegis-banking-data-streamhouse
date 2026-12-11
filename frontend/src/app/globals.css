@@ -66,8 +66,330 @@
   animation: streamTrace 1.35s linear infinite;
 }
 
+@keyframes prismFlow {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-prism-flow {
+  stroke-dasharray: 22 98;
+  animation: prismFlow 2.6s linear infinite;
+}
+
+.animate-prism-flow-delayed {
+  stroke-dasharray: 22 98;
+  stroke-dashoffset: 60;
+  animation: prismFlow 2.6s linear infinite;
+  animation-delay: -1.3s;
+}
+
+@keyframes signalRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-signal-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signalRing 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes archPulseFlow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-arch-stage-1 {
+  stroke-dasharray: 20 80;
+  animation: archPulseFlow 3.2s linear infinite;
+}
+
+.animate-arch-stage-2 {
+  stroke-dasharray: 20 80;
+  animation: archPulseFlow 3.2s linear infinite;
+  animation-delay: -1.1s;
+}
+
+.animate-arch-stage-3 {
+  stroke-dasharray: 22 78;
+  animation: archPulseFlow 3.2s linear infinite;
+  animation-delay: -2.2s;
+}
+
+@keyframes archDashMarch {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-arch-rule-dash {
+  stroke-dasharray: 5 5;
+  animation: archDashMarch 1.8s linear infinite;
+}
+
+@keyframes syncSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-sync-spin {
+  transform-origin: 0px 0px;
+  animation: syncSpinSlow 8s linear infinite;
+}
+
+/* Modal-inspired geometric wireframe & vertex animations for Use Cases */
+@keyframes velocityWindowSlide {
+  0%,
+  100% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes velocityProbePing {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes modalGlobeTilt {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.58);
+  }
+}
+
+@keyframes spikeTraceFlow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes breachBracketPulse {
+  0%,
+  25%,
+  100% {
+    opacity: 0.45;
+  }
+  55%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@keyframes lockShackleSnap {
+  0%,
+  14% {
+    transform: translateY(-8px);
+  }
+  32%,
+  78% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes freezeBoundaryClamp {
+  0%,
+  14% {
+    transform: scale(1.03);
+    opacity: 0.5;
+  }
+  32%,
+  78% {
+    transform: scale(0.985);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.03);
+    opacity: 0.5;
+  }
+}
+
+@keyframes schemaScanBar {
+  0%,
+  100% {
+    transform: translateY(-19px);
+  }
+  50% {
+    transform: translateY(19px);
+  }
+}
+
+@keyframes contractStreamFlow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes quarantinePayloadHit {
+  0%,
+  55%,
+  100% {
+    opacity: 0.5;
+    transform: rotate(12deg) scale(0.94);
+  }
+  75%,
+  90% {
+    opacity: 1;
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes modalArcDot {
+  0%,
+  100% {
+    stroke-dashoffset: 100;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-velocity-window {
+  animation: velocityWindowSlide 4.4s ease-in-out infinite;
+}
+
+.animate-probe-ping-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: velocityProbePing 1.8s ease-in-out infinite;
+}
+
+.animate-probe-ping-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: velocityProbePing 1.8s ease-in-out infinite 0.28s;
+}
+
+.animate-probe-ping-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: velocityProbePing 1.8s ease-in-out infinite 0.56s;
+}
+
+.animate-probe-ping-4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: velocityProbePing 1.8s ease-in-out infinite 0.84s;
+}
+
+.animate-modal-globe {
+  transform-origin: 90px 90px;
+  animation: modalGlobeTilt 5.6s ease-in-out infinite;
+}
+
+.animate-spike-trace {
+  stroke-dasharray: 100 100;
+  animation: spikeTraceFlow 3.6s ease-in-out infinite;
+}
+
+.animate-breach-pulse {
+  animation: breachBracketPulse 3.6s ease-in-out infinite;
+}
+
+.animate-lock-shackle {
+  animation: lockShackleSnap 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-freeze-clamp {
+  transform-origin: 90px 90px;
+  animation: freezeBoundaryClamp 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-schema-scan {
+  animation: schemaScanBar 3.6s ease-in-out infinite;
+}
+
+.animate-contract-pass {
+  stroke-dasharray: 24 76;
+  animation: contractStreamFlow 3.4s linear infinite;
+}
+
+.animate-contract-quarantine {
+  stroke-dasharray: 24 76;
+  animation: contractStreamFlow 3.4s linear infinite;
+  animation-delay: -1.7s;
+}
+
+.animate-quarantine-hit {
+  transform-origin: 0px 0px;
+  transform: rotate(12deg);
+  animation: quarantinePayloadHit 3.4s ease-in-out infinite;
+  animation-delay: -1.7s;
+}
+
+.animate-modal-arc-trace {
+  stroke-dasharray: 24 76;
+  animation: modalArcDot 4.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-stream-trace {
+  .animate-stream-trace,
+  .animate-prism-flow,
+  .animate-prism-flow-delayed,
+  .animate-signal-ring,
+  .animate-arch-stage-1,
+  .animate-arch-stage-2,
+  .animate-arch-stage-3,
+  .animate-arch-rule-dash,
+  .animate-sync-spin,
+  .animate-velocity-window,
+  .animate-probe-ping-1,
+  .animate-probe-ping-2,
+  .animate-probe-ping-3,
+  .animate-probe-ping-4,
+  .animate-modal-globe,
+  .animate-spike-trace,
+  .animate-breach-pulse,
+  .animate-lock-shackle,
+  .animate-freeze-clamp,
+  .animate-schema-scan,
+  .animate-contract-pass,
+  .animate-contract-quarantine,
+  .animate-quarantine-hit,
+  .animate-modal-arc-trace {
     animation: none;
   }
 }
