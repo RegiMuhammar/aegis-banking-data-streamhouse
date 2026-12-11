@@ -111,6 +111,7 @@ def list_live_alerts(
             FROM streamhouse_hot.hot_fraud_alerts
             {where_sql}
             ORDER BY alert_time DESC
+            LIMIT 1 BY alert_id
             LIMIT {{limit:UInt32}}
             """,
             parameters=params,
@@ -165,7 +166,8 @@ def get_account_hot_context(account_id: str) -> dict[str, Any]:
             SELECT *
             FROM streamhouse_hot.hot_recent_transactions
             WHERE account_id = {account_id:String}
-            ORDER BY event_time DESC
+            ORDER BY event_time DESC, processed_at DESC
+            LIMIT 1 BY tx_id
             LIMIT 10
             """,
             parameters={"account_id": account_id},
@@ -177,6 +179,7 @@ def get_account_hot_context(account_id: str) -> dict[str, Any]:
             FROM streamhouse_hot.hot_fraud_alerts
             WHERE account_id = {account_id:String}
             ORDER BY alert_time DESC
+            LIMIT 1 BY alert_id
             LIMIT 10
             """,
             parameters={"account_id": account_id},
@@ -202,7 +205,8 @@ def list_recent_transactions(limit: int = 50, account_id: str | None = None) -> 
                 SELECT *
                 FROM streamhouse_hot.hot_recent_transactions
                 WHERE account_id = {account_id:String}
-                ORDER BY event_time DESC
+                ORDER BY event_time DESC, processed_at DESC
+                LIMIT 1 BY tx_id
                 LIMIT {limit:UInt32}
                 """,
                 parameters={"account_id": account_id, "limit": int(limit)},
@@ -212,7 +216,8 @@ def list_recent_transactions(limit: int = 50, account_id: str | None = None) -> 
                 """
                 SELECT *
                 FROM streamhouse_hot.hot_recent_transactions
-                ORDER BY event_time DESC
+                ORDER BY event_time DESC, processed_at DESC
+                LIMIT 1 BY tx_id
                 LIMIT {limit:UInt32}
                 """,
                 parameters={"limit": int(limit)},

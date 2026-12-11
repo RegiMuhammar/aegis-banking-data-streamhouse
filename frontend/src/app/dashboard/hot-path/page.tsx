@@ -150,8 +150,8 @@ export default function HotPathCopilotPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {filteredAlerts.map((a) => (
-                    <tr key={a.alert_id} className="hover:bg-canvas">
+                  {filteredAlerts.map((a, idx) => (
+                    <tr key={`${a.alert_id}_${a.alert_time}_${idx}`} className="hover:bg-canvas">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <span
@@ -269,8 +269,8 @@ export default function HotPathCopilotPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {recentTransactions.map((tx) => (
-                    <tr key={tx.tx_id} className="hover:bg-canvas">
+                  {recentTransactions.map((tx, idx) => (
+                    <tr key={`${tx.tx_id}_${tx.processed_at}_${idx}`} className="hover:bg-canvas">
                       <td className="px-4 py-3">
                         <div className="font-medium text-ink">{tx.customer_name}</div>
                         <div className="font-mono text-[11px] text-muted">{tx.card_id}</div>
