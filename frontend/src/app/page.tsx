@@ -136,22 +136,14 @@ export default function AegisLandingPage() {
         {/* ================================================================= */}
         <section id="use-cases" className="border-b border-slate-800 bg-[#080B10] py-16 text-white">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-xl">
-                <h2 className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-                  Banking Fraud &amp; Governance Use Cases
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  Five real-time detection and data quality rules evaluated continuously in a single
-                  streaming pass.
-                </p>
-              </div>
-              <Link
-                href="/dashboard"
-                className="inline-flex min-h-[44px] items-center rounded-md border border-slate-700 bg-[#0F141D] px-4 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-slate-500 hover:bg-slate-800/70"
-              >
-                Test Scenarios Live
-              </Link>
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+                Banking Fraud &amp; Governance Use Cases
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                Five real-time detection and data quality rules evaluated continuously in a single
+                streaming pass.
+              </p>
             </div>
 
             <div className="mt-8">
@@ -161,16 +153,28 @@ export default function AegisLandingPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* LANGGRAPH + GROQ AI COPILOT VISUAL FLOW (Soft Slate Contrast)     */}
+        {/* LANGGRAPH AI COPILOT ON THE HOT PATH (Light Modal Showcase)       */}
         {/* ================================================================= */}
-        <section id="copilot" className="border-b border-border bg-canvas py-14">
+        <section id="copilot" className="border-b border-border bg-canvas py-16">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <LangGraphVisual />
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                AI Fraud Copilot on the Live Hot Path
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Sub-second stream alerts connect directly to a four-step LangGraph investigation
+                workflow, turning raw anomalies into grounded, ready-to-enforce decisions.
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <LangGraphVisual />
+            </div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* DATA MODEL VISUAL EXPLORER (Clean White Band)                     */}
+        {/* DATA MODEL VISUAL EXPLORER (Clean ERD & Topic Table List)         */}
         {/* ================================================================= */}
         <section id="data-model" className="border-b border-border bg-surface py-14">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
@@ -179,8 +183,8 @@ export default function AegisLandingPage() {
                 Data Model Across Four Layers
               </h2>
               <p className="mt-2 text-sm text-muted">
-                Switch layers to inspect relational OLTP keys, Kafka partitioning, ClickHouse Hot
-                engines, and Iceberg v2 partitions.
+                Schema tables across OLTP, hot serving, and open lakehouse storage, plus the
+                streaming topic catalog.
               </p>
             </div>
 
