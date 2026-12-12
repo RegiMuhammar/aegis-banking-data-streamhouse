@@ -163,20 +163,26 @@ SELECT
     COALESCE(card_id, '') AS card_id,
     COALESCE(account_id, '') AS account_id,
     CASE
+        WHEN tx_id IS NULL OR CHAR_LENGTH(TRIM(tx_id)) < 4 THEN 'MISSING_TX_ID'
         WHEN card_id IS NULL OR CHAR_LENGTH(TRIM(card_id)) < 4 THEN 'MISSING_CARD_ID'
         WHEN account_id IS NULL OR CHAR_LENGTH(TRIM(account_id)) < 4 THEN 'MISSING_ACCOUNT_ID'
+        WHEN merchant_id IS NULL OR CHAR_LENGTH(TRIM(merchant_id)) < 4 THEN 'MISSING_MERCHANT_ID'
         WHEN amount IS NULL OR amount <= 0 THEN 'INVALID_AMOUNT'
         WHEN currency IS NULL OR currency NOT IN ('IDR', 'SGD', 'USD', 'MYR', 'JPY', 'GBP') THEN 'UNSUPPORTED_CURRENCY'
         WHEN channel IS NULL OR channel NOT IN ('POS', 'ECOM', 'QRIS', 'ATM', 'TRANSFER') THEN 'INVALID_CHANNEL'
+        WHEN tx_country IS NULL OR CHAR_LENGTH(TRIM(tx_country)) < 2 OR CHAR_LENGTH(TRIM(tx_country)) > 4 THEN 'INVALID_COUNTRY'
         WHEN tx_lat IS NULL OR tx_lat < -90.0 OR tx_lat > 90.0 OR tx_lon IS NULL OR tx_lon < -180.0 OR tx_lon > 180.0 THEN 'INVALID_COORDINATES'
         ELSE 'CONTRACT_VIOLATION'
     END AS error_code,
     CASE
+        WHEN tx_id IS NULL OR CHAR_LENGTH(TRIM(tx_id)) < 4 THEN 'tx_id is null or shorter than 4 chars'
         WHEN card_id IS NULL OR CHAR_LENGTH(TRIM(card_id)) < 4 THEN 'card_id is null or shorter than 4 chars'
         WHEN account_id IS NULL OR CHAR_LENGTH(TRIM(account_id)) < 4 THEN 'account_id is null or shorter than 4 chars'
+        WHEN merchant_id IS NULL OR CHAR_LENGTH(TRIM(merchant_id)) < 4 THEN 'merchant_id is null or shorter than 4 chars'
         WHEN amount IS NULL OR amount <= 0 THEN CONCAT('Non-positive amount: ', COALESCE(CAST(amount AS STRING), 'NULL'))
         WHEN currency IS NULL OR currency NOT IN ('IDR', 'SGD', 'USD', 'MYR', 'JPY', 'GBP') THEN CONCAT('Unsupported ISO 4217 currency: ', COALESCE(currency, 'NULL'))
         WHEN channel IS NULL OR channel NOT IN ('POS', 'ECOM', 'QRIS', 'ATM', 'TRANSFER') THEN CONCAT('Invalid channel: ', COALESCE(channel, 'NULL'))
+        WHEN tx_country IS NULL OR CHAR_LENGTH(TRIM(tx_country)) < 2 OR CHAR_LENGTH(TRIM(tx_country)) > 4 THEN CONCAT('Invalid ISO country code: ', COALESCE(tx_country, 'NULL'))
         WHEN tx_lat IS NULL OR tx_lat < -90.0 OR tx_lat > 90.0 OR tx_lon IS NULL OR tx_lon < -180.0 OR tx_lon > 180.0 THEN 'Out-of-range geo coordinates'
         ELSE 'General data contract violation'
     END AS error_reason,
@@ -198,6 +204,7 @@ WHERE
     OR amount IS NULL OR amount <= 0
     OR currency IS NULL OR currency NOT IN ('IDR', 'SGD', 'USD', 'MYR', 'JPY', 'GBP')
     OR channel IS NULL OR channel NOT IN ('POS', 'ECOM', 'QRIS', 'ATM', 'TRANSFER')
+    OR tx_country IS NULL OR CHAR_LENGTH(TRIM(tx_country)) < 2 OR CHAR_LENGTH(TRIM(tx_country)) > 4
     OR tx_lat IS NULL OR tx_lat < -90.0 OR tx_lat > 90.0
     OR tx_lon IS NULL OR tx_lon < -180.0 OR tx_lon > 180.0;
 
@@ -222,7 +229,7 @@ SELECT
     ) AS amount_idr,
     channel,
     COALESCE(tx_city, 'Unknown') AS tx_city,
-    COALESCE(tx_country, 'ID') AS tx_country,
+    tx_country,
     tx_lat,
     tx_lon,
     event_time,
@@ -237,6 +244,7 @@ WHERE
     AND amount IS NOT NULL AND amount > 0
     AND currency IN ('IDR', 'SGD', 'USD', 'MYR', 'JPY', 'GBP')
     AND channel IN ('POS', 'ECOM', 'QRIS', 'ATM', 'TRANSFER')
+    AND tx_country IS NOT NULL AND CHAR_LENGTH(TRIM(tx_country)) BETWEEN 2 AND 4
     AND tx_lat BETWEEN -90.0 AND 90.0
     AND tx_lon BETWEEN -180.0 AND 180.0;
 

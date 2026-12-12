@@ -30,13 +30,83 @@ def test_system_health_all_subsystems(client: httpx.Client) -> None:
     svcs = data["services"]
     assert svcs["postgres"]["status"] == "healthy"
     assert svcs["redpanda_schema_registry"]["status"] == "healthy"
-    assert "raw.payment.transactions-value" in svcs["redpanda_schema_registry"]["subjects"]
+    assert svcs["redpanda_schema_registry"]["compatibility"] == "BACKWARD"
+    expected_subjects = {
+        "raw.payment.transactions-value",
+        "curated.payment.enriched_transactions-value",
+        "curated.risk.fraud_alerts-value",
+        "curated.risk.account_live_state-value",
+        "dlq.payment.transactions-value",
+        "cdc.corebanking.customers-value",
+        "cdc.corebanking.accounts-value",
+        "cdc.corebanking.cards-value",
+        "cdc.corebanking.merchants-value",
+        "cdc.corebanking.fraud_case_actions-value",
+    }
+    assert expected_subjects.issubset(set(svcs["redpanda_schema_registry"]["subjects"]))
     assert svcs["flink"]["status"] == "healthy"
     running_names = {j["name"] for j in svcs["flink"]["running_jobs"]}
     assert "aegis-streamhouse-fraud-engine" in running_names
     assert "aegis-streamhouse-iceberg-tableflow" in running_names
     assert svcs["clickhouse_hot"]["status"] == "healthy"
     assert svcs["iceberg_cold"]["status"] == "healthy"
+
+
+def test_schema_registry_validation_and_compatibility_endpoints(client: httpx.Client) -> None:
+    list_resp = client.get("/api/v1/schemas")
+    assert list_resp.status_code == 200
+    body = list_resp.json()
+    assert body["compatibility"] == "BACKWARD"
+    assert body["subject_count"] >= 10
+
+    # Valid payload passes live Schema Registry validation
+    valid_payload = {
+        "tx_id": "tx_valid_0001",
+        "card_id": "card_0001_1",
+        "account_id": "acc_0001",
+        "merchant_id": "mch_0001",
+        "amount": 125000.0,
+        "currency": "IDR",
+        "channel": "QRIS",
+        "tx_city": "Jakarta",
+        "tx_country": "ID",
+        "tx_lat": -6.2088,
+        "tx_lon": 106.8456,
+        "event_time": "2026-01-01T10:00:00.000Z",
+    }
+    val_ok = client.post(
+        "/api/v1/schemas/validate",
+        json={"subject": "raw.payment.transactions-value", "payload": valid_payload},
+    )
+    assert val_ok.status_code == 200
+    assert val_ok.json()["valid"] is True
+    assert val_ok.json()["source"] == "redpanda_schema_registry"
+
+    # Corrupt payload fails validation with explicit errors
+    bad_payload = {**valid_payload, "amount": -500.0, "currency": "XXX"}
+    val_bad = client.post(
+        "/api/v1/schemas/validate",
+        json={"subject": "raw.payment.transactions-value", "payload": bad_payload},
+    )
+    assert val_bad.status_code == 200
+    assert val_bad.json()["valid"] is False
+    assert len(val_bad.json()["errors"]) >= 2
+
+    # Breaking schema change must be rejected by BACKWARD compatibility check
+    compat_bad = client.post(
+        "/api/v1/schemas/check-compatibility",
+        json={
+            "subject": "raw.payment.transactions-value",
+            "schema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "required": ["tx_id", "amount"],
+                "properties": {"tx_id": {"type": "string"}, "amount": {"type": "string"}},
+            },
+        },
+    )
+    assert compat_bad.status_code == 200
+    assert compat_bad.json()["is_compatible"] is False
 
 
 def test_corebanking_oltp_and_iso_reference_data(client: httpx.Client) -> None:

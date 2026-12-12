@@ -15,12 +15,23 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.config import get_settings
 from app.db import get_table_counts, update_card_status
-from app.schemas import get_registered_subjects, register_transaction_schema
+from app.schemas import (
+    STREAMHOUSE_SCHEMA_CONTRACTS,
+    check_compatibility,
+    get_global_compatibility,
+    get_registered_subjects,
+    register_all_streamhouse_schemas,
+)
 from app.seeder import seed_corebanking
 from app.simulator import RAW_TX_TOPIC, TransactionSimulator
 
 
-def consume_sample(topic: str, min_messages: int = 1, timeout_sec: float = 12.0) -> list[dict]:
+def consume_sample(
+    topic: str,
+    min_messages: int = 1,
+    timeout_sec: float = 12.0,
+    include_headers: bool = False,
+) -> list[dict]:
     settings = get_settings()
     consumer = Consumer(
         {
@@ -40,7 +51,16 @@ def consume_sample(topic: str, min_messages: int = 1, timeout_sec: float = 12.0)
                 continue
             val = msg.value()
             if val:
-                collected.append(json.loads(val.decode("utf-8")))
+                decoded = json.loads(val.decode("utf-8"))
+                if include_headers:
+                    hdrs = {
+                        k: (v.decode("utf-8", errors="replace") if isinstance(v, (bytes, bytearray)) else str(v))
+                        for k, v in (msg.headers() or [])
+                        if v is not None
+                    }
+                    collected.append({"payload": decoded, "headers": hdrs})
+                else:
+                    collected.append(decoded)
     finally:
         consumer.close()
     return collected
@@ -49,12 +69,26 @@ def consume_sample(topic: str, min_messages: int = 1, timeout_sec: float = 12.0)
 def main() -> None:
     print("=== PHASE 1 VERIFICATION ===\n")
 
-    # 1. Register Data Contract in Redpanda Schema Registry
-    print("[1/5] Registering JSON Schema contract in Redpanda Schema Registry...")
-    reg = register_transaction_schema()
+    # 1. Register All 10 Data Contracts & Verify BACKWARD Compatibility in Redpanda Schema Registry
+    print("[1/5] Registering all 10 JSON Schema contracts & verifying BACKWARD compatibility...")
+    reg = register_all_streamhouse_schemas(compatibility="BACKWARD")
     subjects = get_registered_subjects()
-    print(f"      Registered Schema ID: {reg} | Active subjects: {subjects}")
-    assert "raw.payment.transactions-value" in subjects
+    compat_level = get_global_compatibility()
+    print(f"      Compatibility: {compat_level} | Registered: {reg['count']} subjects")
+    assert compat_level == "BACKWARD", f"Expected BACKWARD compatibility, got {compat_level}"
+    for expected_subject in STREAMHOUSE_SCHEMA_CONTRACTS:
+        assert expected_subject in subjects, f"Missing subject in Schema Registry: {expected_subject}"
+
+    # Verify BACKWARD compatibility check rejects breaking type change
+    breaking_schema = {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "required": ["tx_id", "amount"],
+        "properties": {"tx_id": {"type": "string"}, "amount": {"type": "string"}},
+    }
+    breaking_check = check_compatibility("raw.payment.transactions-value", breaking_schema)
+    print(f"      Breaking schema check (amount number->string) compatible={breaking_check['is_compatible']}")
+    assert breaking_check["is_compatible"] is False, "BACKWARD compatibility failed to reject breaking schema!"
 
     # 2. Seed Core Banking OLTP PostgreSQL
     print("[2/5] Seeding PostgreSQL Core Banking OLTP (50 customers, 40 merchants)...")
@@ -107,9 +141,14 @@ def main() -> None:
         total_emitted += res["events_emitted"]
         print(f"      Scenario '{sc:<28}' -> emitted {res['events_emitted']} event(s)")
 
-    raw_msgs = consume_sample(RAW_TX_TOPIC, min_messages=total_emitted, timeout_sec=10.0)
-    print(f"      Verified {len(raw_msgs)} messages persisted in Redpanda topic '{RAW_TX_TOPIC}'")
+    raw_msgs = consume_sample(RAW_TX_TOPIC, min_messages=total_emitted, timeout_sec=10.0, include_headers=True)
+    header_tagged = [m for m in raw_msgs if m["headers"].get("x-schema-subject") == "raw.payment.transactions-value"]
+    print(
+        f"      Verified {len(raw_msgs)} messages persisted in Redpanda topic '{RAW_TX_TOPIC}' "
+        f"({len(header_tagged)} tagged with Schema Registry headers)"
+    )
     assert len(raw_msgs) >= total_emitted
+    assert len(header_tagged) > 0, "Expected Schema Registry metadata headers on produced messages!"
 
     print("\nALL PHASE 1 CHECKS PASSED!")
 

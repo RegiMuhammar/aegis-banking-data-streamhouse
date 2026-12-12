@@ -80,7 +80,10 @@ export default function SystemOverviewPage() {
   ];
 
   const pgCounts = health?.services?.postgres?.counts || {};
-  const subjects = health?.services?.redpanda_schema_registry?.subjects || [];
+  const schemaReg = health?.services?.redpanda_schema_registry;
+  const subjects = schemaReg?.subjects || [];
+  const schemaCompat = schemaReg?.compatibility || "BACKWARD";
+  const schemaStats = schemaReg?.validation_stats;
 
   return (
     <div className="space-y-6">
@@ -213,9 +216,16 @@ export default function SystemOverviewPage() {
                 </div>
               </div>
               <div className="rounded-lg border border-border bg-surface p-3">
-                <div className="font-medium text-ink">Redpanda Schema Registry</div>
-                <div className="mt-1 truncate font-mono text-[11px] text-muted">
-                  {subjects.length > 0 ? subjects.join(", ") : "No subjects registered"}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-ink">Redpanda Schema Registry</span>
+                  <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-accent">
+                    {schemaCompat}
+                  </span>
+                </div>
+                <div className="mt-1 font-mono text-[11px] text-muted" title={subjects.join(", ")}>
+                  {subjects.length > 0
+                    ? `${subjects.length} subjects · ${formatNumber(schemaStats?.checked ?? 0)} validated (${formatNumber(schemaStats?.invalid ?? 0)} DLQ)`
+                    : "No subjects registered"}
                 </div>
               </div>
               <div className="rounded-lg border border-border bg-surface p-3">

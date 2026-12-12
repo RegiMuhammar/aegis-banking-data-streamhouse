@@ -15,6 +15,7 @@ from confluent_kafka import Consumer
 
 from .config import get_settings
 from .iceberg_service import MANAGED_TABLES, get_table_metadata
+from .schemas import validate_event_against_registry
 
 TAP_TOPICS = [
     "cdc.corebanking.cards",
@@ -52,6 +53,12 @@ class TelemetryBus:
             "COPILOT": 0,
         }
         self.stage_last_seen: dict[str, str | None] = {k: None for k in self.stage_counts}
+        self.schema_validation_stats: dict[str, Any] = {
+            "checked": 0,
+            "valid": 0,
+            "invalid": 0,
+            "by_topic": {},
+        }
 
     def emit(
         self,
@@ -107,8 +114,44 @@ class TelemetryBus:
             return {
                 "stage_counts": dict(self.stage_counts),
                 "stage_last_seen": dict(self.stage_last_seen),
+                "schema_validation_stats": {
+                    "checked": self.schema_validation_stats["checked"],
+                    "valid": self.schema_validation_stats["valid"],
+                    "invalid": self.schema_validation_stats["invalid"],
+                    "by_topic": {k: dict(v) for k, v in self.schema_validation_stats["by_topic"].items()},
+                },
                 "events": events,
             }
+
+    def get_schema_validation_stats(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "checked": self.schema_validation_stats["checked"],
+                "valid": self.schema_validation_stats["valid"],
+                "invalid": self.schema_validation_stats["invalid"],
+                "by_topic": {k: dict(v) for k, v in self.schema_validation_stats["by_topic"].items()},
+            }
+
+    def _record_schema_validation(self, topic: str, validation: dict[str, Any]) -> None:
+        with self._lock:
+            self.schema_validation_stats["checked"] += 1
+            if validation.get("valid"):
+                self.schema_validation_stats["valid"] += 1
+            else:
+                self.schema_validation_stats["invalid"] += 1
+            topic_stats = self.schema_validation_stats["by_topic"].setdefault(
+                topic,
+                {"checked": 0, "valid": 0, "invalid": 0, "schema_id": None, "schema_version": None},
+            )
+            topic_stats["checked"] += 1
+            if validation.get("valid"):
+                topic_stats["valid"] += 1
+            else:
+                topic_stats["invalid"] += 1
+            if validation.get("schema_id") is not None:
+                topic_stats["schema_id"] = validation["schema_id"]
+            if validation.get("schema_version") is not None:
+                topic_stats["schema_version"] = validation["schema_version"]
 
     async def subscribe(self) -> AsyncIterator[str]:
         loop = asyncio.get_running_loop()
@@ -169,11 +212,45 @@ class TelemetryBus:
                     payload = json.loads(raw_val.decode("utf-8"))
                 except Exception:
                     continue
-                self._handle_kafka_message(topic, msg.partition(), msg.offset(), payload)
+                headers_dict: dict[str, str] = {}
+                for k, v in msg.headers() or []:
+                    if v is not None:
+                        headers_dict[k] = v.decode("utf-8", errors="replace") if isinstance(v, (bytes, bytearray)) else str(v)
+                validation = validate_event_against_registry(f"{topic}-value", payload, raise_on_error=False)
+                self._record_schema_validation(topic, validation)
+                self._handle_kafka_message(
+                    topic,
+                    msg.partition(),
+                    msg.offset(),
+                    payload,
+                    validation=validation,
+                    headers=headers_dict,
+                )
         finally:
             consumer.close()
 
-    def _handle_kafka_message(self, topic: str, partition: int, offset: int, data: dict[str, Any]) -> None:
+    def _handle_kafka_message(
+        self,
+        topic: str,
+        partition: int,
+        offset: int,
+        data: dict[str, Any],
+        validation: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> None:
+        schema_meta: dict[str, Any] = {}
+        if validation:
+            schema_meta = {
+                "schema_subject": validation.get("subject"),
+                "schema_id": validation.get("schema_id"),
+                "schema_version": validation.get("schema_version"),
+                "schema_valid": validation.get("valid"),
+            }
+            if validation.get("errors"):
+                schema_meta["schema_errors"] = validation["errors"][:2]
+        if headers and "x-schema-id" in headers and schema_meta.get("schema_id") is None:
+            schema_meta["schema_id"] = headers["x-schema-id"]
+
         if topic.startswith("cdc.corebanking."):
             table = topic.split(".")[-1]
             op = data.get("op", "u")
@@ -188,15 +265,20 @@ class TelemetryBus:
                 detail=f"{entity_id} {status_info} {limit_info} -> {topic} [p{partition}@{offset}]".strip(),
                 card_id=after.get("card_id"),
                 account_id=after.get("account_id"),
-                metadata={"topic": topic, "op": op, "table": table},
+                metadata={"topic": topic, "op": op, "table": table, **schema_meta},
             )
 
         elif topic == "raw.payment.transactions":
             tag = data.get("simulation_tag", "TX")
+            schema_badge = (
+                f"schema v{validation['schema_version']} OK"
+                if validation and validation.get("valid") and validation.get("schema_version")
+                else ("CONTRACT VIOLATION" if validation and not validation.get("valid") else "schema checked")
+            )
             self.emit(
                 stage="REDPANDA",
-                level="WARN" if "ATTACK" in tag or "DLQ" in tag else "INFO",
-                title=f"Event ingested into Redpanda ({tag})",
+                level="WARN" if ("ATTACK" in tag or "DLQ" in tag or (validation and not validation.get("valid"))) else "INFO",
+                title=f"Event ingested into Redpanda ({tag} · {schema_badge})",
                 detail=(
                     f"{data.get('tx_id')} | {data.get('currency')} {data.get('amount')} "
                     f"@ {data.get('tx_city')} ({data.get('channel')}) [p{partition}@{offset}]"
@@ -204,7 +286,7 @@ class TelemetryBus:
                 tx_id=data.get("tx_id"),
                 card_id=data.get("card_id"),
                 account_id=data.get("account_id"),
-                metadata={"topic": topic, "partition": partition, "offset": offset, "tag": tag},
+                metadata={"topic": topic, "partition": partition, "offset": offset, "tag": tag, **schema_meta},
             )
 
         elif topic == "curated.payment.enriched_transactions":
@@ -222,7 +304,7 @@ class TelemetryBus:
                 card_id=data.get("card_id"),
                 account_id=data.get("account_id"),
                 latency_ms=lat if lat < 60000 else None,
-                metadata={"risk_score": data.get("risk_score"), "is_flagged": flagged},
+                metadata={"risk_score": data.get("risk_score"), "is_flagged": flagged, **schema_meta},
             )
 
         elif topic == "curated.risk.fraud_alerts":
@@ -240,6 +322,7 @@ class TelemetryBus:
                     "alert_id": data.get("alert_id"),
                     "rule_code": data.get("rule_code"),
                     "severity": data.get("severity"),
+                    **schema_meta,
                 },
             )
 
@@ -252,7 +335,7 @@ class TelemetryBus:
                 tx_id=data.get("tx_id"),
                 card_id=data.get("card_id"),
                 account_id=data.get("account_id"),
-                metadata={"error_code": data.get("error_code")},
+                metadata={"error_code": data.get("error_code"), **schema_meta},
             )
 
     def _iceberg_watch_loop(self) -> None:

@@ -47,7 +47,16 @@ from .iceberg_service import (
     list_lakehouse_overview,
     query_iceberg_table,
 )
-from .schemas import get_registered_subjects, register_transaction_schema
+from .schemas import (
+    check_compatibility,
+    evolve_registry_schema_add_column,
+    get_global_compatibility,
+    get_latest_schema,
+    get_registered_subjects,
+    list_subject_summaries,
+    register_all_streamhouse_schemas,
+    validate_event_against_registry,
+)
 from .seeder import seed_corebanking
 from .simulator import TransactionSimulator
 from .telemetry_bus import TelemetryBus
@@ -59,7 +68,7 @@ simulator = TransactionSimulator()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     try:
-        register_transaction_schema()
+        register_all_streamhouse_schemas(compatibility="BACKWARD")
     except Exception:
         pass
     telemetry.start()
@@ -143,6 +152,19 @@ class SchemaEvolveRequest(BaseModel):
     column_type: str = "STRING"
 
 
+class SchemaValidateRequest(BaseModel):
+    subject: str = "raw.payment.transactions-value"
+    payload: dict[str, Any]
+
+
+class SchemaCompatibilityRequest(BaseModel):
+    subject: str = "raw.payment.transactions-value"
+    schema_definition: dict[str, Any] = Field(alias="schema")
+    version: str = "latest"
+
+    model_config = {"populate_by_name": True}
+
+
 # -----------------------------------------------------------------------------
 # System Health & Status
 # -----------------------------------------------------------------------------
@@ -158,7 +180,20 @@ def system_health() -> dict[str, Any]:
 
     try:
         subjects = get_registered_subjects()
-        services["redpanda_schema_registry"] = {"status": "healthy", "subjects": subjects}
+        compatibility = get_global_compatibility()
+        summaries = list_subject_summaries()
+        services["redpanda_schema_registry"] = {
+            "status": "healthy",
+            "compatibility": compatibility,
+            "subject_count": len(subjects),
+            "subjects": subjects,
+            "subject_versions": {
+                item["subject"]: {"id": item.get("id"), "version": item.get("version")}
+                for item in summaries
+                if "id" in item
+            },
+            "validation_stats": telemetry.get_schema_validation_stats(),
+        }
     except Exception as e:
         services["redpanda_schema_registry"] = {"status": "error", "error": str(e)}
 
@@ -464,20 +499,88 @@ def api_cold_compact(table_name: str) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@app.get("/api/v1/schemas")
+def api_list_schemas() -> dict[str, Any]:
+    """Lists all registered Redpanda Schema Registry subjects, versions, and live validation stats."""
+    try:
+        compatibility = get_global_compatibility()
+        summaries = list_subject_summaries()
+        return {
+            "compatibility": compatibility,
+            "subject_count": len(summaries),
+            "subjects": summaries,
+            "validation_stats": telemetry.get_schema_validation_stats(),
+        }
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"Redpanda Schema Registry unavailable: {e}")
+
+
+@app.get("/api/v1/schemas/{subject}")
+def api_get_schema_detail(subject: str) -> dict[str, Any]:
+    """Returns the latest registered JSON Schema contract for a specific subject."""
+    try:
+        entry = get_latest_schema(subject, force_refresh=True)
+        return {
+            "subject": entry["subject"],
+            "id": entry["id"],
+            "version": entry["version"],
+            "schema_type": entry["schema_type"],
+            "schema": entry["schema"],
+        }
+    except requests.HTTPError as e:
+        code = e.response.status_code if e.response is not None else 502
+        raise HTTPException(status_code=404 if code == 404 else 502, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.post("/api/v1/schemas/register-all")
+def api_register_all_schemas() -> dict[str, Any]:
+    """Idempotently registers all 10 Streamhouse & Debezium CDC JSON Schema contracts."""
+    try:
+        return register_all_streamhouse_schemas(compatibility="BACKWARD")
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.post("/api/v1/schemas/validate")
+def api_validate_payload(req: SchemaValidateRequest) -> dict[str, Any]:
+    """Validates an arbitrary JSON payload against a live Redpanda Schema Registry subject."""
+    return validate_event_against_registry(req.subject, req.payload, raise_on_error=False)
+
+
+@app.post("/api/v1/schemas/check-compatibility")
+def api_check_schema_compatibility(req: SchemaCompatibilityRequest) -> dict[str, Any]:
+    """Tests whether a candidate JSON Schema satisfies BACKWARD compatibility in Redpanda Schema Registry."""
+    try:
+        return check_compatibility(req.subject, req.schema_definition, version=req.version)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 @app.post("/api/v1/schema/evolve")
 def api_schema_evolve(req: SchemaEvolveRequest) -> dict[str, Any]:
-    """Demonstrates zero-downtime schema evolution across BOTH Iceberg (Cold) & ClickHouse (Hot)."""
+    """Zero-downtime end-to-end schema evolution across Schema Registry (BACKWARD), Iceberg (Cold) & ClickHouse (Hot)."""
     try:
+        reg_res = evolve_registry_schema_add_column(req.table_name, req.column_name, req.column_type)
         ice_res = evolve_schema_add_column(req.table_name, req.column_name, req.column_type)
         ch_res = evolve_hot_schema_add_column(req.table_name, req.column_name, req.column_type)
         telemetry.emit(
             stage="ICEBERG_COLD",
             level="INFO",
             title=f"Zero-Downtime Schema Evolution: +{req.column_name} ({req.column_type})",
-            detail=f"Applied to Iceberg ({req.table_name}) & ClickHouse Hot without rewriting Parquet files",
-            metadata={"iceberg": ice_res, "clickhouse": ch_res},
+            detail=(
+                f"Verified BACKWARD in Schema Registry ({reg_res.get('subject')} v{reg_res.get('version_after') or reg_res.get('version')}) "
+                f"& applied to Iceberg ({req.table_name}) + ClickHouse Hot"
+            ),
+            metadata={"schema_registry": reg_res, "iceberg": ice_res, "clickhouse": ch_res},
         )
-        return {"status": "evolved", "iceberg": ice_res, "clickhouse": ch_res}
+        return {
+            "status": "evolved",
+            "schema_registry": reg_res,
+            "iceberg": ice_res,
+            "clickhouse": ch_res,
+        }
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

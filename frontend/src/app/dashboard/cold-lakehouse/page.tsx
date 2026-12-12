@@ -149,8 +149,11 @@ export default function ColdLakehousePage() {
     }
     setEvolving(true);
     try {
-      await api.evolveSchema(selectedTable, cleaned, colType);
-      notify(`Added column "${cleaned}" (${colType}) to Iceberg & ClickHouse.`);
+      const res = await api.evolveSchema(selectedTable, cleaned, colType);
+      const regVer = res.schema_registry?.version_after ?? res.schema_registry?.version;
+      notify(
+        `Added column "${cleaned}" (${colType}) to Schema Registry${regVer ? ` (v${regVer} BACKWARD)` : ""}, Iceberg & ClickHouse.`
+      );
       setColName("");
       await refreshAll();
     } catch (err) {
@@ -476,7 +479,7 @@ export default function ColdLakehousePage() {
               {/* Zero-Downtime Schema Evolution */}
               <div className="rounded-lg border border-border bg-surface p-4 text-xs">
                 <div className="font-semibold text-ink">
-                  Zero-Downtime Schema Evolution (Cold + Hot)
+                  Zero-Downtime Schema Evolution (Registry + Cold + Hot)
                 </div>
                 <form onSubmit={handleEvolve} className="mt-3 space-y-2.5">
                   <div className="grid grid-cols-[1fr_110px] gap-2">

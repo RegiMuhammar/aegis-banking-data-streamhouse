@@ -34,7 +34,15 @@ export interface SystemHealth {
   };
   services: {
     postgres?: { status: string; counts?: Record<string, number>; error?: string };
-    redpanda_schema_registry?: { status: string; subjects?: string[]; error?: string };
+    redpanda_schema_registry?: {
+      status: string;
+      compatibility?: string;
+      subject_count?: number;
+      subjects?: string[];
+      subject_versions?: Record<string, { id?: number; version?: number }>;
+      validation_stats?: { checked: number; valid: number; invalid: number };
+      error?: string;
+    };
     flink?: { status: string; running_jobs?: Array<{ name: string; jid: string; state: string }>; error?: string };
     clickhouse_hot?: { status: string; overview?: HotOverview; error?: string };
     iceberg_cold?: { status: string; tables?: number; error?: string };
@@ -372,13 +380,15 @@ export const api = {
       new_snapshot_id: string;
     }>(`/api/v1/cold/compact/${encodeURIComponent(tableName)}`, { method: "POST" }),
   evolveSchema: (table_name: string, column_name: string, column_type: string) =>
-    apiFetch<{ status: string; iceberg: Record<string, unknown>; clickhouse: Record<string, unknown> }>(
-      "/api/v1/schema/evolve",
-      {
-        method: "POST",
-        body: JSON.stringify({ table_name, column_name, column_type }),
-      }
-    ),
+    apiFetch<{
+      status: string;
+      schema_registry?: { subject?: string; version_after?: number; version?: number; status?: string };
+      iceberg: Record<string, unknown>;
+      clickhouse: Record<string, unknown>;
+    }>("/api/v1/schema/evolve", {
+      method: "POST",
+      body: JSON.stringify({ table_name, column_name, column_type }),
+    }),
 
   // LangGraph AI Copilot
   investigate: (payload: { alert_id?: string; account_id?: string; card_id?: string }) =>

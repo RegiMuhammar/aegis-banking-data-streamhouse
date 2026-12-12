@@ -103,7 +103,8 @@ services:
         rpk topic create curated.risk.account_live_state -p 3 -c cleanup.policy=compact --brokers redpanda:9092 || true
         rpk topic create dlq.payment.transactions -p 3 --brokers redpanda:9092 || true
         echo "Setting Schema Registry global compatibility mode to BACKWARD..."
-        rpk registry mode set BACKWARD --schema-registry-url http://redpanda:8081 || true
+        rpk registry compatibility-level set --level BACKWARD -X registry.hosts=redpanda:8081
+        rpk registry compatibility-level get -X registry.hosts=redpanda:8081
         echo "Redpanda initialization complete."
     networks:
       - aegis-net

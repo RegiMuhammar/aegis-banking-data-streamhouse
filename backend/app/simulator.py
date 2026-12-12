@@ -23,8 +23,10 @@ from .db import (
     update_card_status,
 )
 from .reference_data import get_reference_data
+from .schemas import validate_event_against_registry
 
 RAW_TX_TOPIC = "raw.payment.transactions"
+RAW_TX_SUBJECT = f"{RAW_TX_TOPIC}-value"
 CHANNELS = ["QRIS", "POS", "ECOM", "ATM", "TRANSFER"]
 PHYSICAL_CHANNELS = ["POS", "ATM", "QRIS"]
 
@@ -60,8 +62,30 @@ class TransactionSimulator:
     def is_running(self) -> bool:
         return self._bg_thread is not None and self._bg_thread.is_alive()
 
-    def _publish(self, event: dict[str, Any], key: str | None = None) -> dict[str, Any]:
+    def _publish(
+        self,
+        event: dict[str, Any],
+        key: str | None = None,
+        allow_contract_violation: bool = False,
+    ) -> dict[str, Any]:
+        validation = validate_event_against_registry(
+            RAW_TX_SUBJECT,
+            event,
+            raise_on_error=not allow_contract_violation,
+        )
         tx_key = key if key is not None else str(event.get("card_id") or event.get("tx_id") or "unknown")
+        headers: list[tuple[str, bytes]] = [
+            ("x-schema-subject", RAW_TX_SUBJECT.encode("utf-8")),
+            ("x-schema-source", str(validation["source"]).encode("utf-8")),
+            ("x-schema-valid", b"true" if validation["valid"] else b"false"),
+        ]
+        if validation.get("schema_id") is not None:
+            headers.append(("x-schema-id", str(validation["schema_id"]).encode("utf-8")))
+        if validation.get("schema_version") is not None:
+            headers.append(("x-schema-version", str(validation["schema_version"]).encode("utf-8")))
+        if validation.get("errors"):
+            headers.append(("x-schema-errors", "; ".join(validation["errors"][:3]).encode("utf-8")))
+
         meta: dict[str, Any] = {}
 
         def _cb(err: Any, msg: Any) -> None:
@@ -76,6 +100,7 @@ class TransactionSimulator:
             topic=RAW_TX_TOPIC,
             key=tx_key.encode("utf-8"),
             value=json.dumps(event).encode("utf-8"),
+            headers=headers,
             callback=_cb,
         )
         self._producer.flush(timeout=5.0)
@@ -84,7 +109,7 @@ class TransactionSimulator:
 
         self.total_sent += 1
         self.last_event_at = utc_now_iso()
-        record = {"event": event, "kafka": meta}
+        record = {"event": event, "kafka": meta, "schema_validation": validation}
         if self.on_event_emitted:
             self.on_event_emitted(record)
         return record
@@ -286,8 +311,8 @@ class TransactionSimulator:
                 "event_time": utc_now_iso(),
                 "simulation_tag": "DLQ_CONTRACT_VIOLATION_MISSING_CARD",
             }
-            emitted.append(self._publish(bad_1, key=bad_1["tx_id"]))
-            emitted.append(self._publish(bad_2, key=bad_2["tx_id"]))
+            emitted.append(self._publish(bad_1, key=bad_1["tx_id"], allow_contract_violation=True))
+            emitted.append(self._publish(bad_2, key=bad_2["tx_id"], allow_contract_violation=True))
 
         else:
             raise ValueError(
