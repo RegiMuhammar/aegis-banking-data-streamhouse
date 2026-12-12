@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AegisLogoMark } from "@/components/BrandLogo";
 import { LandingNavbar } from "@/components/landing/LandingNavbar";
 import { HeroStreamFlow } from "@/components/landing/HeroStreamFlow";
 import { ArchitectureInteractive } from "@/components/landing/ArchitectureInteractive";
@@ -312,7 +313,10 @@ export default function AegisLandingPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-5 text-xs text-slate-400">
-            <span>Aegis Banking Data Streamhouse by Regi Muhammar</span>
+            <span className="inline-flex items-center gap-2">
+              <AegisLogoMark className="h-4 w-6 shrink-0 text-slate-200" />
+              <span>Aegis Banking Data Streamhouse by Regi Muhammar</span>
+            </span>
             <span className="font-mono text-[11px]">
               PostgreSQL CDC · Redpanda · Flink 1.19 · ClickHouse · Iceberg · LangGraph + Groq
             </span>

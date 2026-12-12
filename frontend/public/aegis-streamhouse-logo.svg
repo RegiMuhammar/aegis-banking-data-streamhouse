@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none">
+  <g stroke="#0F172A" stroke-width="5.5" stroke-linecap="butt">
+    <line x1="60" y1="14" x2="60" y2="40"/>
+    <line x1="60" y1="40" x2="60" y2="66"/>
+    <line x1="60" y1="14" x2="75.24" y2="22.69"/>
+    <line x1="90.36" y1="31.31" x2="105.6" y2="40"/>
+    <line x1="44.76" y1="31.31" x2="60" y2="40"/>
+    <line x1="60" y1="40" x2="75.24" y2="48.69"/>
+    <line x1="14.4" y1="40" x2="29.64" y2="48.69"/>
+    <line x1="44.76" y1="57.31" x2="60" y2="66"/>
+  </g>
+  <g fill="#0F172A">
+    <circle cx="60" cy="14" r="10.4"/>
+    <circle cx="60" cy="40" r="10.4"/>
+    <circle cx="60" cy="66" r="10.4"/>
+    <circle cx="14.4" cy="40" r="10.4"/>
+    <circle cx="105.6" cy="40" r="10.4"/>
+  </g>
+  <g stroke="#0F172A" stroke-width="3.4" fill="none">
+    <circle cx="37.2" cy="27" r="8.7"/>
+    <circle cx="82.8" cy="27" r="8.7"/>
+    <circle cx="37.2" cy="53" r="8.7"/>
+    <circle cx="82.8" cy="53" r="8.7"/>
+  </g>
+</svg>

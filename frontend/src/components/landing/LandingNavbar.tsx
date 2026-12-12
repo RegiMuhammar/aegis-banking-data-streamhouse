@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AegisLogoMark } from "@/components/BrandLogo";
 
 const NAV_LINKS = [
   { href: "#architecture", label: "Architecture" },
@@ -28,9 +29,7 @@ export function LandingNavbar() {
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 text-ink">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-ink font-mono text-xs font-semibold text-white">
-            AS
-          </span>
+          <AegisLogoMark className="h-6 w-9 shrink-0 text-ink" />
           <span className="text-sm font-semibold tracking-tight text-ink">
             Aegis Streamhouse
           </span>

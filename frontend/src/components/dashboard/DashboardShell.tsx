@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
+import { AegisLogoMark } from "@/components/BrandLogo";
 import {
   ClickHouseIcon,
   IcebergIcon,
@@ -124,15 +125,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full flex-col justify-between bg-surface">
       <div>
         {/* Brand */}
-        <div className="flex h-14 items-center gap-2.5 border-b border-border px-5">
-          <Link
-            href="/"
-            className="flex h-7 w-7 items-center justify-center rounded-md bg-ink font-mono text-[11px] font-semibold text-white"
-          >
-            AS
-          </Link>
-          <Link href="/" className="text-sm font-semibold tracking-tight text-ink">
-            Aegis Streamhouse
+        <div className="flex h-14 items-center border-b border-border px-5">
+          <Link href="/" className="flex items-center gap-2.5 text-ink">
+            <AegisLogoMark className="h-5 w-[30px] shrink-0 text-ink" />
+            <span className="text-sm font-semibold tracking-tight text-ink">
+              Aegis Streamhouse
+            </span>
           </Link>
         </div>
 
@@ -205,10 +203,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Top Header */}
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-surface px-4 lg:hidden">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-ink font-mono text-[11px] font-semibold text-white">
-            AS
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 text-ink">
+          <AegisLogoMark className="h-5 w-[30px] shrink-0 text-ink" />
           <span className="text-sm font-semibold text-ink">{activeNav.label}</span>
         </Link>
         <button
